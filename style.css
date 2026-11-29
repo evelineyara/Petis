@@ -59,15 +59,6 @@
     }
 }
 
-@keyframes flutuar {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -82,7 +73,7 @@ body {
 
 main {
     margin-top: 0;
-    padding: 108px 16px 0 16px; /* Mais espaço abaixo do header fixo */
+    padding: 108px 16px 0 16px;
 }
 
 /* --- HERO / INÍCIO --- */
@@ -115,13 +106,13 @@ main {
 }
 
 .petis-texto p {
-    color: #ffffff;
+    color: var(--marrom-medio);
     font-weight: 600;
     margin-bottom: 8px;
 }
 
 .petis-texto .subtitulo {
-    color: #e5e5e5;
+    color: var(--marrom-medio);
     font-size: 1rem;
     font-weight: normal;
     margin-bottom: 16px;
@@ -131,8 +122,8 @@ main {
     display: inline-block;
     margin-top: 12px;
     padding: 13px 28px;
-    background-color: #ffffff;
-    color: var(--marrom-escuro);
+    background-color: var(--marrom-claro);
+    color: white;
     font-weight: 700;
     text-decoration: none;
     border-radius: 40px;
@@ -143,7 +134,8 @@ main {
 .btn-organico:hover {
     border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
     transform: translateY(-3px);
-    background-color: #f3f3f3;
+    background-color: white;
+    color: var(--marrom-claro);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
@@ -170,12 +162,12 @@ main {
     object-position: center top;
     border-radius: 0;
     display: block;
-    animation: flutuar 3s ease-in-out infinite;
+    animation: none;
 }
 
 @media (max-width: 768px) {
     main {
-        padding: 124px 12px 0 12px; /* Espaço extra no mobile para não encostar no menu */
+        padding: 124px 12px 0 12px;
     }
 
     .hero {
@@ -236,7 +228,7 @@ main {
 }
 
 .card {
-    background-color: #2b2624;
+    background-color: var(--marrom-escuro);
     border-radius: 20px;
     overflow: hidden;
     padding: 0;
@@ -252,6 +244,7 @@ main {
     transform: translateY(-6px);
     box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
     cursor: pointer;
+    background-color: var(--marrom-medio);
 }
 
 .card-img {
@@ -411,7 +404,7 @@ footer {
 }
 
 footer p {
-    margin-bottom: 24px; /* Afasta a descrição dos ícones */
+    margin-bottom: 24px;
     font-size: 1rem;
 }
 
