@@ -3,422 +3,432 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cookie&family=Cossette+Titre:wght@400;700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Henny+Penny&family=Lobster&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Mansalva&family=Manufacturing+Consent&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Pacifico&family=Quicksand:wght@300..700&family=Shadows+Into+Light+Two&display=swap');
 
 :root {
-    --font-padrao: Quicksand, sans serif;
-    --font-padrao02: Nunito, sans serif;
+    --font-padrao: 'Quicksand', sans-serif;
+    --font-padrao02: 'Nunito', sans-serif;
 
-    --roxo: #572170;
-    --roxo2: #290c37;
-    --lilas: #f8ceff;
-    --lilas2: #83438d;
-    --preto: #000000;
-    --branco: #FFFFFF;
+    --marrom-escuro: #171313;
+    --marrom-medio: #2c2727;
+    --marrom-claro: #4f4a4a;
 }
 
 /* 1. Ativa a transição nativa do navegador ao trocar de URL */
 @view-transition {
-  navigation: auto;
+    navigation: auto;
 }
 
 /* 2. Animação da página que está SAINDO */
 ::view-transition-old(root) {
-  animation: fade-slide-out 0.35s ease;
+    animation: fade-slide-out 0.35s ease;
 }
 
 /* 3. Animação da página que está ENTRANDO */
 ::view-transition-new(root) {
-  animation: fade-slide-in 0.35s ease;
+    animation: fade-slide-in 0.35s ease;
 }
 
-/* Regras do efeito de saída (desliza levemente e apaga) */
 @keyframes fade-slide-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
 }
 
-/* Regras do efeito de entrada (vem de baixo para cima e aparece) */
 @keyframes fade-slide-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 * {
-    margin: 0px;
-    padding: 0px;
+    margin: 0;
+    padding: 0;
     font-family: var(--font-padrao);
     box-sizing: border-box;
 }
 
 body {
-    background-image: linear-gradient(to right, var(--lilas), white);
+    background-image: linear-gradient(to right, #ffffff, #d3d3d3);
+    color: var(--marrom-escuro);
 }
 
 main {
-    margin-top: 150px;
-    align-items: center;
+    margin-top: 0;
+    padding: 108px 16px 0 16px; /* Mais espaço abaixo do header fixo */
 }
 
+/* --- HERO / INÍCIO --- */
 .hero {
+    width: 100%;
+    max-width: 1200px;
+    margin: 12px auto 0 auto;
+    padding: 40px 32px 0 32px;
+    background: linear-gradient(180deg, #e5e5e5 0%, #5a5250 55%, var(--marrom-escuro) 100%);
+    border-radius: 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 2rem 5%;
-    max-width: 1200px;
-    margin: 140px auto 0 auto; /* Mantem o espaçamento da nav*/
-    position: relative;
+    gap: 32px;
 }
 
 .petis-texto {
     flex: 1;
     max-width: 500px;
+    padding-bottom: 40px;
+    font-weight: bold;
+    animation: surgir 1s ease-out forwards;
+}
+
+.petis-texto h1 {
+    color: var(--marrom-escuro);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.15;
+    margin-bottom: 10px;
+}
+
+.petis-texto p {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.petis-texto .subtitulo {
+    color: #e5e5e5;
+    font-size: 1rem;
+    font-weight: normal;
+    margin-bottom: 16px;
 }
 
 .btn-organico {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 14px 32px;
-  background-color: #572170;
-  color: #ffffff;
-  font-weight: bolder;
-  text-decoration: none;
-  border-radius: 40px;
-  
-  /* Suavização de transições e sombra leve */
-  box-shadow: 0 4px 15px rgba(74, 21, 75, 0.2);
-  transition: all 0.3s ease;
+    display: inline-block;
+    margin-top: 12px;
+    padding: 13px 28px;
+    background-color: #ffffff;
+    color: var(--marrom-escuro);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
 }
 
 .btn-organico:hover {
-  /* Inverte levemente as curvas para dar dinamismo */
-  border-radius: 15px 225px 15px 255px/255px 15px 225px 15px;
-  transform: translateY(-3px);
-  background-color: #290c37;
-  box-shadow: 0 8px 20px rgba(74, 21, 75, 0.3);
+    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+    transform: translateY(-3px);
+    background-color: #f3f3f3;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
-/* Container da img com posição relativa*/
 .petis-imagem {
     flex: 1;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: flex-end;
+    align-self: flex-end;
 }
 
-/* Imagem do gatinho em png*/
-.petis-imagem img {
+.petis-imagem img,
+.gatinho,
+.hero-img,
+.hero img {
     position: relative;
-    z-index: 2; /* Fica á frente do fundo lilás*/
+    z-index: 2;
+    max-height: 380px;
     max-width: 100%;
+    width: auto;
     height: auto;
-    border-radius: 50% 30% 40% 60%;
+    object-fit: contain;
+    object-position: center top;
+    border-radius: 0;
+    display: block;
+    animation: flutuar 3s ease-in-out infinite;
 }
 
-@keyframes flutuar {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-12px); 
-    /* Eleva a imagem 12px */
-  }
-  100% {
-    transform: translateY(0px);
-  }
+@media (max-width: 768px) {
+    main {
+        padding: 124px 12px 0 12px; /* Espaço extra no mobile para não encostar no menu */
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 36px 20px 0 20px;
+        gap: 20px;
+    }
+
+    .petis-texto {
+        max-width: 100%;
+        padding-bottom: 8px;
+    }
+
+    .petis-imagem {
+        align-self: center;
+        width: 100%;
+    }
+
+    .petis-imagem img,
+    .gatinho {
+        max-height: 280px;
+    }
 }
 
-.gatinho {
-  animation: flutuar 3s ease-in-out infinite;
+/* --- SOBRE A PETIS & CARDS --- */
+.sobre {
+    margin-top: 0;
+    padding-top: 24px;
 }
 
-.fundo-onda {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #572170;
-    z-index: 1; /* Fica atrás da img dos pets em png*/
-
-    /* Cria o formato de onda/curva orgânica*/
-    border-radius: 80% 40% 30% 70% / 50% 30% 70% 40%;
-}
-
-.petis-texto {
-    align-items: center;
-    font-weight: bold;
-}
-
-/* 1. Define a animação com @keyframes */
-@keyframes surgir {
-  from {
-    opacity: 0;
-    transform: translateY(30px); /* Começa 30px abaixo */
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);    /* Volta para a posição original */
-  }
-}
-
-/* 2. Aplica a animação ao elemento */
-.petis-texto {
-  animation: surgir 1s ease-out forwards;
-}
-
-.petis-texto h1 {
-    color: #290c37;
-}
-
-.petis-texto p {
-    color: var(--roxo2);
-}
-
-/* Container da Seção */
 .sobre-container {
     padding: 4rem 10%;
     text-align: center;
-    color: #333333; /* Cor mais escura para aumentar o contraste e a leitura */
+    color: #333333;
 }
 
 .sobre-container h2 {
-    color: #290c37; /* Roxo principal */
+    color: var(--marrom-medio);
     margin-bottom: 0.5rem;
 }
 
 .sobre-container .subtitulo {
+    font-size: 16px;
     font-weight: bold;
-    color: #290c37;
+    color: var(--marrom-claro);
     margin-bottom: 2.5rem;
 }
 
-/* Organização em Grid dos Cards */
 .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 24px auto 56px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background-color: #2b2624;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 0;
+    text-align: center;
+    color: #ffffff;
     display: flex;
-    gap: 1.5rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 2.5rem;
-}
-
-.card {
-    background-color: #290c37;
-    padding: 1.5rem;
-    border-radius: 16px;
-    flex: 1;
-    min-width: 250px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Sombra suave */
-}
-
-/* Prepara o card para a animação */
-.card {
+    flex-direction: column;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Animação ao passar o mouse */
 .card:hover {
-    transform: translateY(-8px); /* Sobe o card 8 pixels */
-    box-shadow: 0 12px 24px rgba(87, 33, 112, 0.15); /* Sombra lilás suave */
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
     cursor: pointer;
 }
 
-.card .icone {
-    font-size: 2.5rem;
+.card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center 30%;
     display: block;
-    margin-bottom: 0.5rem;
 }
 
-/* Prepara o ícone */
-.card .icone {
-    transition: transform 0.3s ease;
+.card-conteudo {
+    padding: 24px 20px 28px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-/* Faz o ícone aumentar ligeiramente quando o card recebe o hover */
-.card:hover .icone {
-    transform: scale(1.2) rotate(5deg); /* Aumenta 20% e dá uma leve inclinada */
-    cursor: pointer;
-}
-
+.card-conteudo h3,
 .card h3 {
-    color: white;
-    margin-bottom: 0.5rem;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
 }
 
+.card-conteudo p,
 .card p {
+    margin: 0;
     font-size: 0.95rem;
     line-height: 1.5;
-    color: white;
+    color: #e5e5e5;
 }
 
-/* Bloco de Localização */
+/* --- LOCALIZAÇÃO --- */
 .localizacao {
-    background-color: #f4b9ff;
+    background-color: var(--marrom-claro);
     display: inline-block;
     padding: 1rem 2rem;
     border-radius: 30px;
     font-size: 1.1rem;
-    color: #572170;
+    color: #d3d3d3;
 }
 
-.agradecimento {
-    background-color: #f4b9ff;
-    display: inline-block;
-    padding: 1rem 2rem;
-    border-radius: 30px;
-    font-size: 1.1rem;
-    color: #572170;
-}
-
-/*------------- agendamento -----------------*/
-
-/* Container do Formulário */
+/* --- AGENDAMENTO --- */
 .agendamento-container {
-  max-width: 600px;
-  margin: 40px auto;
-  padding: 30px 25px;
-  background-color: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(74, 21, 75, 0.08);
-  font-family: var(--font-padrao02);
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px 25px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(74, 21, 75, 0.08);
+    font-family: var(--font-padrao02);
 }
 
 .agendamento-container h2 {
-  color: #290c37;
-  font-size: 1.8rem;
-  margin-bottom: 8px;
-  text-align: center;
+    color: var(--marrom-escuro);
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    text-align: center;
 }
 
 .agendamento-container p {
-  color: #666;
-  font-size: 0.95rem;
-  text-align: center;
-  margin-bottom: 25px;
+    color: var(--marrom-claro);
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-/* Estrutura do Formulário */
 .form-agendamento {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-/* Organização de campos lado a lado */
 .linha-dupla {
-  display: flex;
-  gap: 15px;
+    display: flex;
+    gap: 15px;
 }
 
 .linha-dupla .grupo-campo {
-  flex: 1;
+    flex: 1;
 }
 
-/* Estilização dos Rótulos e Campos */
 .grupo-campo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .grupo-campo label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #290c37;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--marrom-escuro);
 }
 
 .grupo-campo input,
 .grupo-campo select,
 .grupo-campo textarea {
-  width: 100%;
-  padding: 12px 15px;
-  border: 2px solid #f0e6f2;
-  border-radius: 12px;
-  font-size: 0.95rem;
-  outline: none;
-  background-color: #faf7fc;
-  transition: all 0.3s ease;
-  box-sizing: border-box;
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #f0e6f2;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    outline: none;
+    background-color: #faf7fc;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
 }
 
-/* Efeito ao Clicar no Campo (Focus) */
 .grupo-campo input:focus,
 .grupo-campo select:focus,
 .grupo-campo textarea:focus {
-  border-color: #572170;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(74, 21, 75, 0.1);
+    border-color: var(--marrom-escuro);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(74, 21, 75, 0.1);
 }
 
-/* Botão de Envio com Formato Orgânico */
 .btn-enviar {
-  margin-top: 10px;
-  padding: 14px;
-  background-color: #572170;
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  /* Visual curvo idêntico ao botão da Hero */
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; 
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(74, 21, 75, 0.2);
+    margin-top: 10px;
+    padding: 14px;
+    background-color: var(--marrom-escuro);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(74, 21, 75, 0.2);
 }
 
 .btn-enviar:hover {
-    background-color: #290c37;
+    background-color: var(--marrom-escuro);
     border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(74, 21, 75, 0.3);
 }
 
-/* --- RESPONSIVIDADE (Celulares e Telas Pequenas) --- */
 @media (max-width: 600px) {
-  .linha-dupla {
-    flex-direction: column; /* Em telas menores, coloca os campos lado a lado em pé */
-    gap: 16px;
-  }
-  
-  .agendamento-container {
-    margin: 20px;
-    padding: 20px 15px;
-  }
+    .linha-dupla {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .agendamento-container {
+        margin: 20px;
+        padding: 20px 15px;
+    }
 }
 
-/*--------------------- footer ---------------*/
-
+/* --- FOOTER --- */
 footer {
     text-align: center;
-    align-items: center;
-    background-color: #290c37;
-    color: white;
-    padding-top: 60px;
-    padding-bottom: 60px;
-    gap: 30px;
+    background-color: rgba(211, 211, 211, 0.67);
+    color: var(--marrom-escuro);
+    padding: 60px 20px;
+}
+
+footer p {
+    margin-bottom: 24px; /* Afasta a descrição dos ícones */
+    font-size: 1rem;
 }
 
 footer a {
     text-decoration: none;
-    color: #83438d;
+    color: var(--marrom-medio);
     transition-duration: 0.3s;
-}
-
-footer a:hover {
-    color: #f8ceff;
 }
 
 footer > a > i {
     font-size: 40px;
-    margin: 0 10px; /* Adiciona espaçamento nas laterais */
+    margin: 0 12px;
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+footer > a > i:hover {
+    transform: scale(1.2);
+    color: var(--marrom-claro);
 }

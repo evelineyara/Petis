@@ -4,99 +4,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Petis</title>
-    <link rel="shortcut icon" href="imagens/icon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="imagens/favicon.ico" type="image/x-icon">
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="header.css">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
     <header>
         <nav class="navbar">
-            <img src="imagens/logo.png" alt="Logo da Petis">
+            <!-- Lado Esquerdo: Logo -->
+            <a href="index.html" class="logo">Petis</a>
 
-            <ul>
-            <li><a href="index.html" class="active">Início</a>
-            </li>
-
-            <li><a href="produtos.html">Produtos</a>
-            </li>
-        
-            <li>
-                <a href="servicos.html">Serviços</a>
-            </li>
+            <!-- Lado Direito: Links de Navegação -->
+            <ul class="nav-links">
+                <li>
+                    <a href="index.html">Início</a>
+                </li>
+                <li>
+                    <a href="produtos.html" target="_blank">Produtos</a>
+                </li>
+                <li>
+                    <a href="servicos.html" target="_blank">Serviços</a>
+                </li>
             </ul>
         </nav>
     </header>
 
-    <br>
-
     <main>
         <article class="hero">
             <div class="petis-texto">
-                <h1>Petis, </h1>
+                <h1>Petis,</h1>
                 <p>Amor & cuidado para o seu pet!</p>
+                <p class="subtitulo">Confira nossos produtos e serviços</p>
 
                 <a href="formulario.html" class="btn-organico">Agende aqui!</a>
             </div>
 
             <div class="petis-imagem">
                 <div class="fundo-onda"></div>
-                <img src="imagens/cat.png" alt="Varios pets felizes juntos" class="gatinho">
+                <img src="imagens/cat.png" alt="Gato siamês levantando a pata" class="gatinho">
             </div>
         </article>
 
-           <section class="sobre-container">
+        <section class="sobre-container">
             <h2>Sobre a Petis</h2>
             <p class="subtitulo">A maior Petshop do Rio Grande do Sul</p>
 
+            <!-- Cards com os diferenciais -->
+            <div class="cards-grid">
+                <div class="card">
+                    <img src="imagens/gato.entrada.jpg" alt="Produtos 100% Veganos" class="card-img">
+                    <div class="card-conteudo">
+                        <h3>100% Vegano</h3>
+                        <p>Produtos de alta qualidade e totalmente livres de crueldade animal.</p>
+                    </div>
+                </div>
 
-        <!-- Cards com os diferenciais -->
-        <div class="cards-grid">
-        <div class="card">
-            <span class="icone">🌱</span>
-            <h3>100% Vegano</h3>
-            <p>Produtos de alta qualidade e totalmente livres de crueldade animal.</p>
-        </div>
+                <div class="card">
+                    <img src="imagens/cama.simples.jpg" alt="Acessórios" class="card-img">
+                    <div class="card-conteudo">
+                        <h3>Acessórios</h3>
+                        <p>Caminhas, brinquedos e muito mais!</p>
+                    </div>
+                </div>
 
-        <div class="card">
-            <span class="icone">🪻</span>
-            <h3>Aroma de Lavanda</h3>
-            <p>Cultivada pela nossa equipe para proporcionar um efeito suave e calmante.</p>
-        </div>
+                <div class="card">
+                    <img src="imagens/tosa.jpg" alt="Banho e Tosa" class="card-img">
+                    <div class="card-conteudo">
+                        <h3>Banho & Tosa</h3>
+                        <p>Serviços com agendamento, tele e busca com carinho em todas as etapas.</p>
+                    </div>
+                </div>
+            </div>
 
-        <div class="card">
-            <span class="icone">🛁</span>
-            <h3>Banho & Tosa</h3>
-            <p>Serviços com agendamento, tele e busca com carinho em todas as etapas.</p>
-        </div>
-    </div>
-
-    <!-- Endereço em Destaque -->
-    <div class="localizacao">
-        <p>📍 <strong>Venha nos visitar:</strong> Rua das Flores, 123 - Porto Alegre | RS</p>
-    </div>
-    </section>
+            <!-- Endereço em Destaque -->
+            <div class="localizacao">
+                <p><strong>Venha nos visitar:</strong> Rua das Flores, 123 - Porto Alegre | RS</p>
+            </div>
+        </section>
     </main>
 
-    <!--Footer com informações de contato e meu Github-->
+    <!-- Footer com informações de contato e meu Github -->
     <footer>
-                <h3>Petis</h3>
+        <p>Site fictício desenvolvido por <strong>Evelin Nayara</strong></p>
 
-                <p>Site criado por <a href="https://github.com/evelineyara" target="_blank">Evelin Nayara </a></p>
+        <a href="https://github.com/evelineyara" target="_blank" aria-label="GitHub">
+            <i class="fa-brands fa-github" title="GitHub"></i>
+        </a>
 
-                <br>
+        <a href="https://linkedin.com/in/evelin-nayara" target="_blank" class="linkedin" aria-label="LinkedIn">
+            <i class="fa-brands fa-square-linkedin" title="LinkedIn"></i>
+        </a>
 
-                 <a href="https://wa.me/51999999999" target="_blank" class="contato">
-                    <i class="fa-brands fa-square-whatsapp"></i>
-                 </a>
-            
-                 <a href="mailto:petisoficial@gmail.com" target="_blank" class="email">
-                    <i class="fa-solid fa-square-envelope"></i>
-                 </a>
-
-                 <a href="#" target="_blank" class="instagram">
-                 <i class="fa-brands fa-square-instagram"></i>
-                 </a>
+        <a href="mailto:evelineyara@icloud.com" class="email" aria-label="E-mail">
+            <i class="fa-solid fa-square-envelope" title="E-mail"></i>
+        </a>
     </footer>
 </body>
 </html>
