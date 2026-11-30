@@ -106,13 +106,13 @@ main {
 }
 
 .petis-texto p {
-    color: var(--marrom-medio);
+    color: var(--marrom-escuro);
     font-weight: 600;
     margin-bottom: 8px;
 }
 
 .petis-texto .subtitulo {
-    color: var(--marrom-medio);
+    color: var(--marrom-escuro);
     font-size: 1rem;
     font-weight: normal;
     margin-bottom: 16px;
