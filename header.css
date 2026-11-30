@@ -3,57 +3,48 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cookie&family=Cossette+Titre:wght@400;700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Henny+Penny&family=Lobster&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Mansalva&family=Manufacturing+Consent&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Pacifico&family=Quicksand:wght@300..700&family=Shadows+Into+Light+Two&display=swap');
 
 :root {
-    --font-padrao: Quicksand, sans serif;
-    --font-padrao02: Nunito, sans serif;
+    --font-padrao: 'Quicksand', sans-serif;
+    --font-padrao02: 'Nunito', sans-serif;
 
     --marrom-escuro: #171313;
     --marrom-medio: #2c2727;
     --marrom-claro: #4f4a4a;
 }
 
-nav {
+nav,
+.navbar {
     display: flex;
     justify-content: space-between;
-    /* Separa o "Petis" da lista de links */
     align-items: center;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 90px;
-    /* Altura fixa limpa*/
-    padding: 0 80px;
-    /* Afasta "Petis" e os links das bordas da tela */
+    padding: 0 80px; /* Espaçamento confortável no desktop */
     box-sizing: border-box;
-    /* Impede que o padding aumente os 100% de largura */
     z-index: 1000;
     font-family: var(--font-padrao);
-
-    /* Degradê corrigido com transparência (rgba) para o blur funcionar */
     background-color: rgba(211, 211, 211, 0.67);
-
-    /* Efeito de desfoque no que passa atrás do nav */
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
 
-/* Estilo exclusivo para o nome "Petis" */
 .navbar .logo {
     font-size: 2rem;
     font-weight: 700;
     color: var(--marrom-escuro);
     text-decoration: none;
+    white-space: nowrap; /* Impede que o logo quebre linha */
 }
-
-
 
 .navbar ul {
     align-items: center;
-    display: flex; /* Coloca um ao lado do outro*/
+    display: flex;
     list-style: none;
-    margin: 0px;
-    padding: 0px;
-    gap: 20px; /* Espaço entre os itens*/
+    margin: 0;
+    padding: 0;
+    gap: 20px;
 }
 
 .navbar a {
@@ -63,6 +54,7 @@ nav {
     position: relative;
     padding-bottom: 4px;
     transition-duration: 0.3s;
+    white-space: nowrap; /* Mantém "Início", "Produtos" e "Serviços" inteiros */
 }
 
 .navbar a:hover {
@@ -75,18 +67,35 @@ nav {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 0%; /* Começa sem largura */
-    height: 2px; /* Espessura da linha */
-    background-color: var(--marrom-claro); /* Cor da linha */
-    transition: width 0.3s ease-in-out; /* Velocidade da animação */
+    width: 0%;
+    height: 2px;
+    background-color: var(--marrom-claro);
+    transition: width 0.3s ease-in-out;
 }
 
-/* Expande a linha no Hover (ao passar o mouse) */
-.navbar a:hover::after {
-    width: 100%;
-}
-
-/* Mantém a linha expandida na Página Ativa */
+.navbar a:hover::after,
 .navbar a.active::after {
     width: 100%;
+}
+
+/* Responsividade para celular */
+@media (max-width: 600px) {
+    nav,
+    .navbar {
+        padding: 0 20px; /* Reduz as laterais para ganhar espaço útil */
+        gap: 12px;       /* Garante distância mínima entre "Petis" e os links */
+        height: 76px;
+    }
+
+    .navbar .logo {
+        font-size: 1.4rem;
+    }
+
+    .navbar ul {
+        gap: 12px; /* Espaço compacto entre os 3 links */
+    }
+
+    .navbar a {
+        font-size: 0.88rem;
+    }
 }

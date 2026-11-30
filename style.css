@@ -279,13 +279,43 @@ main {
 }
 
 /* --- LOCALIZAÇÃO --- */
+/* Ajuste da localização para acompanhar a largura do card e diminuir o vão até o footer */
 .localizacao {
-    background-color: var(--marrom-claro);
-    display: inline-block;
-    padding: 1rem 2rem;
-    border-radius: 30px;
-    font-size: 1.1rem;
-    color: #d3d3d3;
+    display: block;
+    width: 100%;
+    max-width: 1060px; /* Mesmo eixo do .cards-grid no desktop */
+    margin: 24px auto 0 auto; /* Sem margem gigante embaixo */
+    padding: 20px 24px;
+    border-radius: 20px;
+    background-color: var(--marrom-medio);
+    color: #ffffff;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+/* Se o espaço antes do footer continuar grande, reduz o padding/margem da seção */
+.sobre-container {
+    padding-bottom: 24px;
+}
+
+.cards-grid {
+    margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+    .sobre-container {
+        padding: 2rem 12px 16px 12px; /* Mesma margem lateral do .hero no mobile */
+    }
+
+    .cards-grid {
+        padding: 0;
+        margin-bottom: 20px;
+    }
+
+    .localizacao {
+        margin: 16px auto 0 auto;
+        padding: 18px 16px;
+    }
 }
 
 /* --- AGENDAMENTO --- */
@@ -424,4 +454,12 @@ footer > a > i {
 footer > a > i:hover {
     transform: scale(1.2);
     color: var(--marrom-claro);
+}
+
+footer .copyright {
+    margin-top: 20px;
+    margin-bottom: 0; /* Evita espaço extra no fundo caso o footer herde algo */
+    font-size: 0.85rem;
+    color: var(--marrom-claro);
+    opacity: 0.9;
 }
