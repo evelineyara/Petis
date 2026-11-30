@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Petis</title>
+    <title>Serviços | Petis</title>
     <link rel="shortcut icon" href="imagens/favicon.ico" type="image/x-icon">
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="servicos.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
@@ -32,73 +33,81 @@
         </nav>
     </header>
 
-    <!--Nossos Serviços:
-    1. Banho e Tosa 
-    2. Agendamento para Tele e Busca 
-    3. Sem tele e busca -->
+    <main class="servicos-main">
+        <section class="servicos-hero">
+            <p class="eyebrow">Cuidado e higiene animal</p>
+            <h2>Nossos Serviços</h2>
+            <p class="hero-descricao">
+                Atendimento de segunda a domingo, das 9h às 18h, com opções com ou sem tele busca.
+            </p>
+            <div class="aviso-agendamento" role="note">
+                <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                <span>Todos os serviços são realizados <strong>mediante agendamento prévio</strong>.</span>
+            </div>
+        </section>
 
-<section class="servicos-secao">
-  <!-- Cabeçalho Informativo -->
-  <div class="servicos-header">
-    
-    <p class="aviso-agendamento">
-      Todos os nossos serviços são prestados <strong>apenas por agendamento</strong>.
-    </p>
-  </div>
+        <section class="servicos-container" aria-label="Lista de serviços">
+            <div class="cards-servicos">
+                <!-- 1. Banho e Tosa -->
+                <article class="card-servico destaque">
+                    <span class="tag-servico">Completo</span>
+                    <h3>Banho e Tosa</h3>
+                    <p class="card-texto">
+                        Banho completo com secagem cuidadosa e tosa de acordo com a pelagem do pet ou preferência do tutor.
+                    </p>
+                    <ul class="lista-detalhes">
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Higienização completa e secagem</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Tosa higiênica, na máquina ou na tesoura</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Disponível <strong>com ou sem tele busca</strong></li>
+                    </ul>
+                    <span class="obs-agendamento">Agendamento prévio obrigatório</span>
+                    <a href="https://wa.me/#" target="_blank" rel="noopener" class="btn-agendar">
+                        Agendar Banho e Tosa
+                    </a>
+                </article>
 
-  <!-- Lista de Cards de Serviços -->
-  <div class="grid-servicos">
+                <!-- 2. Apenas Banho -->
+                <article class="card-servico">
+                    <span class="tag-servico">Rotina</span>
+                    <h3>Apenas Banho</h3>
+                    <p class="card-texto">
+                        Ideal para manter a limpeza e o bem-estar no dia a dia, com secagem e finalização cuidadosa.
+                    </p>
+                    <ul class="lista-detalhes">
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Banho adaptado ao tipo de pelagem</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Secagem e escovação</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Disponível <strong>com ou sem tele busca</strong></li>
+                    </ul>
+                    <span class="obs-agendamento">Agendamento prévio obrigatório</span>
+                    <a href="https://wa.me/#" target="_blank" rel="noopener" class="btn-agendar btn-secundario">
+                        Agendar Apenas Banho
+                    </a>
+                </article>
+            </div>
 
-    <!-- Card 1: Sem Tele & Busca -->
-    <article class="card-servico">
-      <div class="card-imagem">
-        <img src="#" alt="Banho e Tosa em cachorro">
-      </div>
+            <!-- Bloco sobre Tele Busca e Agendamento Prévio -->
+            <aside class="info-tele-busca" aria-label="Regras de agendamento e tele busca">
+                <h3>Como funciona o agendamento e a tele busca</h3>
+                <div class="info-grid">
+                    <div>
+                        <h4><i class="fa-regular fa-clock" aria-hidden="true"></i> Agendamento prévio</h4>
+                        <p>
+                            Reserve seu horário com antecedência no horário de funcionamento (9h às 18h) para garantir vaga e organização do atendimento.
+                        </p>
+                    </div>
+                    <div>
+                        <h4><i class="fa-solid fa-van-shuttle" aria-hidden="true"></i> Com ou sem tele busca</h4>
+                        <p>
+                            Tanto o <strong>Banho e Tosa</strong> quanto o <strong>Apenas Banho</strong> podem ser feitos levando o pet até o local ou solicitando tele busca mediante combinação prévia.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </main>
 
-      <div class="card-conteudo">
-        <h2>Banho e Tosa</h2>
-        <span class="tag-badge">Sem tele & busca</span>
-
-        <p class="descricao">
-          Inclui penteados, laços, perfume suave de lavanda para todos os pets e petisco de lavanda.
-        </p>
-
-        <div class="card-footer">
-          <span class="preco">R$ 80,00</span>
-          <a href="formulario.html" class="btn-organico">Agende aqui!</a>
-        </div>
-
-      </div>
-    </article>
-
-    <!-- Card 2: Com Tele & Busca -->
-    <article class="card-servico">
-      <div class="card-imagem">
-        <img src="imagens/tele.jpg" alt="Serviço de Tele e Busca">
-      </div>
-
-      <div class="card-conteudo">
-        <h2>Banho e Tosa</h2>
-        <span class="tag-badge destaque">Com tele & busca</span>
-
-        <p class="descricao">
-          Inclui penteados, laços, perfume suave de lavanda e petisco. 
-          <small>*Atendemos Porto Alegre e região metropolitana.</small>
-        </p>
-
-        <div class="card-footer">
-          <span class="preco">R$ 100,00</span>
-          
-          <a href="formulario.html" class="btn-organico">Agende aqui!</a>
-      </div>
-    </article>
-
-  </div>
-</section>
-        <br>
-            
- <!--Footer com informações de contato e meu Github-->
- <footer>
+    <!--Footer com informações de contato e meu Github-->
+    <footer>
         <p>
             Horário de funcionamento: todos os dias das 9h às 18h. Entre em contato conosco:
         </p>
@@ -120,8 +129,8 @@
         </a>
 
         <p class="copyright">
-    &copy; 2026 Projeto Petis. Site fictício desenvolvido e reservado a Evelin Nayara.
+            &copy; 2026 Projeto Petis. Site fictício desenvolvido e reservado a Evelin Nayara.
         </p>
     </footer>
-    </body>
+</body>
 </html>
