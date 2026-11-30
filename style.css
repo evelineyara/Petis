@@ -71,16 +71,18 @@ body {
     color: var(--marrom-escuro);
 }
 
+/* Desktop */
 main {
     margin-top: 0;
-    padding: 108px 16px 0 16px;
+    padding: 106px 16px 0 16px;
+    /* 90px do header + 16px de "respiro" */
 }
 
 /* --- HERO / INÍCIO --- */
 .hero {
     width: 100%;
     max-width: 1200px;
-    margin: 12px auto 0 auto;
+    margin: 0 auto; /* Remove os 12px extras no topo */
     padding: 40px 32px 0 32px;
     background: linear-gradient(180deg, #e5e5e5 0%, #5a5250 55%, var(--marrom-escuro) 100%);
     border-radius: 24px;
@@ -165,9 +167,11 @@ main {
     animation: none;
 }
 
+/* ----- Mobile ----- */
 @media (max-width: 768px) {
     main {
-        padding: 124px 12px 0 12px;
+        padding: 92px 12px 0px 12px;
+        /* 76px do header + 16px de "respiro" */
     }
 
     .hero {
@@ -291,6 +295,15 @@ main {
     color: #ffffff;
     text-align: center;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.localizacao a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.localizacao a:hover {
+    color: gray;
 }
 
 /* Se o espaço antes do footer continuar grande, reduz o padding/margem da seção */
