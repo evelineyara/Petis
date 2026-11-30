@@ -11,116 +11,99 @@
     --marrom-claro: #4f4a4a;
 }
 
-/* --- CONFIGURAÇÕES GERAIS --- */
-main {
-  max-width: 1200px;
-  margin: 0 auto;
-  margin-top: 90px;
-  padding: 20px;
-  font-family: Arial, sans-serif;
+/* Fundo dinâmico ocupando toda a área principal da página */
+#pagina-produtos {
+    min-height: 100vh;
+    padding: 120px 20px 60px 20px;
+    background-image: 
+        linear-gradient(rgba(23, 19, 19, 0.72), rgba(23, 19, 19, 0.85)),
+        var(--bg-atual);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efeito elegante ao rolar */
+    transition: background-image 0.4s ease-in-out;
+}
+
+.produtos-hero {
+    max-width: 1100px;
+    margin: 0 auto 32px auto;
+    text-align: center;
+    color: #ffffff;
 }
 
 .titulo-pagina {
-  color: #2b1040;
-  margin-bottom: 25px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 8px;
+    color: #ffffff;
 }
 
-.categoria-secao {
-  margin-bottom: 40px;
+.subtitulo-produtos {
+    font-size: 1rem;
+    color: #e5e5e5;
+    margin-bottom: 28px;
 }
 
-.categoria-secao h2 {
-  color: #2b1040;
-  font-size: 1.5rem;
-  margin-bottom: 20px;
+/* --- BOTÕES DAS CATEGORIAS --- */
+.categorias-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
 }
 
-/* --- GRID DE PRODUTOS --- */
-.produtos-grid {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  /* Cria até 4 ou 5 colunas responsivas */
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 20px;
+.tab-btn {
+    padding: 12px 24px;
+    border-radius: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    background-color: rgba(23, 19, 19, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-family: var(--font-padrao);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-/* --- ESTILO DO CARD --- */
-.card-produto {
-  background-color: #ffffff;
-  border-radius: 12px;
-  overflow: hidden; /* Mantém a imagem dentro da borda arredondada */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); /* Sombra suave */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.tab-btn:hover {
+    background-color: var(--marrom-claro);
+    border-color: #ffffff;
+    transform: translateY(-2px);
 }
 
-/* Efeito ao passar o mouse por cima do card */
-.card-produto:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+/* Categoria ativa em destaque */
+.tab-btn.active {
+    background-color: #ffffff;
+    color: var(--marrom-escuro);
+    border-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
-/* --- IMAGEM DO PRODUTO --- */
-.produto-imagem img {
-  width: 100%;
-  height: 180px; /* Altura fixa padronizada */
-  object-fit: cover; /* Recorta a imagem sem distorcer */
-  display: block;
+/* --- CONTROLE DAS ABAS --- */
+.produtos-container {
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-/* --- CONTEÚDO E INFORMAÇÕES DO CARD --- */
-.produto-info {
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  justify-content: space-between;
+.aba-conteudo {
+    display: none;
+    animation: surgir 0.45s ease forwards;
 }
 
-.produto-info h3 {
-  font-size: 1rem;
-  color: #1a1a1a;
-  margin: 0 0 8px 0;
+.aba-conteudo.active {
+    display: block;
 }
 
-.detalhes {
-  font-size: 0.85rem;
-  color: #666666;
-  margin: 0 0 15px 0;
-  line-height: 1.3;
-}
+/* Responsividade no celular */
+@media (max-width: 600px) {
+    #pagina-produtos {
+        padding: 96px 14px 40px 14px;
+        background-attachment: scroll; /* Evita travamentos de fundo em alguns navegadores mobile */
+    }
 
-/* --- RODAPÉ DO CARD (PREÇO E BOTÃO) --- */
-.produto-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: 10px;
-}
-
-.preco {
-  font-weight: bold;
-  font-size: 1.1rem;
-  color: #1a1a1a;
-}
-
-/* BOTÃO COMPRAR */
-.btn-comprar {
-  background-color: #290c37; /* Roxo escuro do tema Petis */
-  color: #ffffff;
-  text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: bold;
-  transition: background-color 0.2s ease;
-}
-
-.btn-comprar:hover {
-  background-color: #572170; /* Cor um pouco mais clara no hover */
+    .tab-btn {
+        width: 100%;
+        max-width: 320px;
+    }
 }
