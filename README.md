@@ -1,6 +1,6 @@
 # Petis
 
-Site institucional e de atendimento para um petshop focado em **produtos 100% veganos** e **Banho & Tosa personalizado**, desenvolvido com **HTML5** e **CSS3** e publicado via **GitHub Pages**.
+Site institucional e de atendimento para um petshop focado em **produtos 100% veganos** e **Banho & Tosa personalizado**, desenvolvido com **HTML5**, **CSS3** e publicado via **GitHub Pages**.
 
 🔗 **Acesse o site:** [evelineyara.github.io/Petis](https://evelineyara.github.io/Petis/)
 
