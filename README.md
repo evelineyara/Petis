@@ -15,8 +15,6 @@ O **Petis** foi desenvolvido para apresentar os serviços e a proposta de um pet
 * **Serviços (`servicos.html`):** Detalhamento do atendimento de Banho & Tosa personalizado.
 * **Agendamento (`formulario.html`):** Formulário simples para solicitação/agendamento de atendimento.
 
----
-
 ## Tecnologias e organização
 * **HTML5** (62% do repositório) — estruturação semântica das páginas
 * **CSS3** (38% do repositório) — estilização modular (`style.css`, `header.css`, `produtos.css`, `servicos.css`, `formulario.css`) e ajustes de responsividade
