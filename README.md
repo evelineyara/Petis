@@ -19,12 +19,3 @@ O **Petis** foi desenvolvido para apresentar os serviços e a proposta de um pet
 * **HTML5** (62% do repositório) — estruturação semântica das páginas
 * **CSS3** (38% do repositório) — estilização modular (`style.css`, `header.css`, `produtos.css`, `servicos.css`, `formulario.css`) e ajustes de responsividade
 * **Git, GitHub & GitHub Pages** — versionamento contínuo e deploy estático
-
-## Como visualizar ou rodar localmente
-
-1. Acesse diretamente online em [evelineyara.github.io/Petis](https://evelineyara.github.io/Petis/)
-2. Ou clone o repositório e abra o `index.html` no navegador (ou via extensão *Live Server* no VS Code):
-
-```bash
-git clone [https://github.com/evelineyara/Petis.git](https://github.com/evelineyara/Petis.git)
-cd Petis
