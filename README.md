@@ -24,7 +24,7 @@ O **Petis** foi desenvolvido para apresentar os serviços e a proposta de um pet
 
 Este projeto faz parte da minha evolução prática em **Análise e Desenvolvimento de Sistemas (PUCRS)** e na construção do meu portfólio para **estágio em Desenvolvimento Full-Stack**.
 
-* [ ] 
+* [ ] Adicionar capturas de tela da interface no README
 * [ ] Evoluir o formulário e interações com JavaScript
 * [ ] Integrar persistência de dados / back-end em etapas futuras do portfólio
 
