@@ -22,8 +22,8 @@ O **Petis** foi desenvolvido para apresentar os serviços e a proposta de um pet
 
 | Página Inicial Desktop | Página Inicial Mobile |
 | :---: | :---: |
-| <img width="1882" height="875" alt="petis-inicial" src="https://github.com/user-attachments/assets/24216ca2-8501-407d-aebe-1957ac7395b2" />
- | <img width="423" height="797" alt="petis-mobile" src="https://github.com/user-attachments/assets/91699b94-9bbb-42fc-8f24-64afa8a43188" />
+| <img width="1800" height="800" alt="petis-inicial" src="https://github.com/user-attachments/assets/24216ca2-8501-407d-aebe-1957ac7395b2" />
+ | <img width="400" height="700" alt="petis-mobile" src="https://github.com/user-attachments/assets/91699b94-9bbb-42fc-8f24-64afa8a43188" />
 |
 
 ## Evolução e próximos passos
