@@ -20,11 +20,16 @@ O **Petis** foi desenvolvido para apresentar os serviços e a proposta de um pet
 * **CSS3** (38% do repositório) — estilização modular (`style.css`, `header.css`, `produtos.css`, `servicos.css`, `formulario.css`) e ajustes de responsividade
 * **Git, GitHub & GitHub Pages** — versionamento contínuo e deploy estático
 
+| Página Inicial Desktop | Página Inicial Mobile |
+| :---: | :---: |
+| <img width="1882" height="875" alt="petis-inicial" src="https://github.com/user-attachments/assets/24216ca2-8501-407d-aebe-1957ac7395b2" />
+ | <img width="423" height="797" alt="petis-mobile" src="https://github.com/user-attachments/assets/91699b94-9bbb-42fc-8f24-64afa8a43188" />
+|
+
 ## Evolução e próximos passos
 
 Este projeto faz parte da minha evolução prática em **Análise e Desenvolvimento de Sistemas (PUCRS)** e na construção do meu portfólio para **estágio em Desenvolvimento Full-Stack**.
 
-* [ ] Adicionar capturas de tela da interface no README
 * [ ] Evoluir o formulário e interações com JavaScript
 * [ ] Integrar persistência de dados / back-end em etapas futuras do portfólio
 * [ ] Adicionar regras de negócio no formulário de agendamento, como negar o agendamento de horários/datas repetidas.
