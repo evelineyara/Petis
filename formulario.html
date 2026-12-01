@@ -3,110 +3,321 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Petis</title>
+    <title>Petis — Agendamento</title>
     <link rel="shortcut icon" href="imagens/favicon.ico" type="image/x-icon">
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="header.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <style>
+        .agendamento-wrapper {
+            width: 100%;
+            max-width: 720px;
+            margin: 20px auto 56px auto;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid rgba(23, 19, 19, 0.12);
+            box-shadow: 0 22px 48px rgba(23, 19, 19, 0.14);
+        }
+
+        .agendamento-topo {
+            padding: 32px 32px 28px 32px;
+            background: linear-gradient(135deg, var(--marrom-medio) 0%, var(--marrom-escuro) 100%);
+            color: #ffffff;
+            position: relative;
+        }
+
+        .agendamento-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #f3f1f1;
+            margin-bottom: 14px;
+        }
+
+        .agendamento-topo h2 {
+            font-family: var(--font-padrao);
+            font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+            line-height: 1.15;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .agendamento-topo p {
+            font-family: var(--font-padrao02);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #e2dfdf;
+            margin: 0;
+        }
+
+        .agendamento-topo p strong {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .form-agendamento-petis {
+            padding: 28px 32px 34px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            font-family: var(--font-padrao02);
+        }
+
+        .grid-campos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .campo-petis {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .campo-petis label {
+            font-family: var(--font-padrao);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--marrom-escuro);
+        }
+
+        .campo-input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .campo-input-box > i {
+            position: absolute;
+            left: 15px;
+            color: var(--marrom-claro);
+            font-size: 0.95rem;
+            pointer-events: none;
+            transition: color 0.25s ease;
+        }
+
+        .campo-input-box.textarea-box > i {
+            top: 15px;
+        }
+
+        .campo-input-box input,
+        .campo-input-box select,
+        .campo-input-box textarea {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            padding: 13px 14px 13px 42px;
+            border: 1.5px solid #d7d4d4;
+            border-radius: 14px;
+            background-color: #f9f8f8;
+            color: var(--marrom-escuro);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .campo-input-box select {
+            cursor: pointer;
+        }
+
+        .campo-input-box textarea {
+            resize: vertical;
+            min-height: 92px;
+        }
+
+        .campo-input-box input:focus,
+        .campo-input-box select:focus,
+        .campo-input-box textarea:focus {
+            border-color: var(--marrom-escuro);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(44, 39, 39, 0.12);
+        }
+
+        .campo-input-box:focus-within > i {
+            color: var(--marrom-escuro);
+        }
+
+        .btn-whatsapp-petis {
+            margin-top: 6px;
+            padding: 15px 26px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #1f7a4c 0%, #165937 100%);
+            color: #ffffff;
+            font-family: var(--font-padrao);
+            font-size: 1.02rem;
+            font-weight: 700;
+            border-radius: 40px;
+            box-shadow: 0 10px 22px rgba(22, 89, 55, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp-petis:hover {
+            border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #258f59 0%, #196b42 100%);
+            box-shadow: 0 14px 26px rgba(22, 89, 55, 0.32);
+        }
+
+        .btn-whatsapp-petis i {
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 640px) {
+            .agendamento-wrapper {
+                margin: 12px auto 36px auto;
+                border-radius: 22px;
+            }
+
+            .agendamento-topo {
+                padding: 24px 20px 22px 20px;
+            }
+
+            .form-agendamento-petis {
+                padding: 22px 18px 26px 18px;
+                gap: 15px;
+            }
+
+            .grid-campos {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .campo-input-box input,
+            .campo-input-box select,
+            .campo-input-box textarea {
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
 <body>
     <header>
         <nav class="navbar">
-            <!-- Lado Esquerdo: Logo -->
             <h1 class="logo">Petis</h1>
-            
-            <!-- Lado Direito: Links de Navegação -->
             <ul class="nav-links">
-                <li>
-                    <a href="index.html">Início</a>
-                </li>
-                <li>
-                    <a href="produtos.html">Produtos</a>
-                </li>
-                <li>
-                    <a href="servicos.html">Serviços</a>
-                </li>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="servicos.html">Serviços</a></li>
             </ul>
         </nav>
     </header>
 
-    <br>
+    <main>
+        <section class="agendamento-wrapper" aria-labelledby="titulo-agendamento">
+            <div class="agendamento-topo">
+                <div class="agendamento-badge">
+                    <i class="fa-solid fa-paw" aria-hidden="true"></i>
+                    Atendimento com hora marcada • 9h às 18h
+                </div>
+                <h2 id="titulo-agendamento">Agende uma Visita ou Serviço</h2>
+                <p>
+                    Preencha os dados do seu pet e envie direto no WhatsApp.
+                    <strong>Atendimentos somente mediante agendamento prévio.</strong>
+                </p>
+            </div>
 
-<main>
-<section class="agendamento-container">
-  <h2>Agende uma Visita ou Serviço</h2>
-  <p>Preencha os dados abaixo e entraremos em contato para confirmar. <br>
+            <form class="form-agendamento-petis" id="form-agendamento-whatsapp">
+                <div class="grid-campos">
+                    <div class="campo-petis">
+                        <label for="inome">Seu Nome</label>
+                        <div class="campo-input-box">
+                            <i class="fa-regular fa-user" aria-hidden="true"></i>
+                            <input type="text" id="inome" name="nome" placeholder="Ex: Maria Silva" required>
+                        </div>
+                    </div>
 
-    <strong>Atendimentos somente mediante ao agendamento prévio.</strong>
-  </p>
+                    <div class="campo-petis">
+                        <label for="ipet">Nome do seu Pet</label>
+                        <div class="campo-input-box">
+                            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+                            <input type="text" id="ipet" name="pet" placeholder="Ex: Lindinha" required>
+                        </div>
+                    </div>
+                </div>
 
-  <form class="form-agendamento">
-    <!-- Nome do Tutor -->
-    <div class="grupo-campo">
-      <label for="nome">Seu Nome</label>
-      <input type="text" id="inome" name="nome" placeholder="Ex: Maria Silva" required>
-    </div>
+                <div class="grid-campos">
+                    <div class="campo-petis">
+                        <label for="iservico">Serviço Desejado</label>
+                        <div class="campo-input-box">
+                            <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+                            <select id="iservico" name="servico" required>
+                                <option value="" disabled selected>Selecione um serviço</option>
+                                <option value="Banho &amp; Tosa com tele e busca">Banho &amp; Tosa com tele e busca</option>
+                                <option value="Banho &amp; Tosa sem tele e busca">Banho &amp; Tosa sem tele e busca</option>
+                            </select>
+                        </div>
+                    </div>
 
-    <!-- Nome do Pet -->
-    <div class="grupo-campo">
-      <label for="pet">Nome do seu Pet</label>
-      <input type="text" id="ipet" name="pet" placeholder="Ex: Lindinha" required>
-    </div>
+                    <div class="campo-petis">
+                        <label for="whatsapp">WhatsApp / Telefone</label>
+                        <div class="campo-input-box">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="(51) 99999-9999" inputmode="tel" required>
+                        </div>
+                    </div>
+                </div>
 
-    <!-- Linha dupla: Serviço e Telefone/WhatsApp -->
-    <div class="linha-dupla">
-      <div class="grupo-campo">
-        <label for="servico">Serviço Desejado</label>
-        <select id="iservico" name="servico" required>
-          <option value="" disabled selected>Selecione um serviço</option>
+                <div class="grid-campos">
+                    <div class="campo-petis">
+                        <label for="idata">Data Desejada</label>
+                        <div class="campo-input-box">
+                            <i class="fa-regular fa-calendar-days" aria-hidden="true"></i>
+                            <input type="date" id="idata" name="data" required>
+                        </div>
+                    </div>
 
-          <option value="com_tele">Banho & Tosa <strong>com</strong> tele e busca</option>
+                    <div class="campo-petis">
+                        <label for="ihora">Horário Preferencial</label>
+                        <div class="campo-input-box">
+                            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                            <input type="time" id="ihora" name="hora" required>
+                        </div>
+                    </div>
+                </div>
 
-          <option value="sem_tele">Banho & Tosa <strong>sem</strong> tele e busca</option>
-        </select>
-      </div>
+                <div class="campo-petis">
+                    <label for="mensagem">Observações (opcional)</label>
+                    <div class="campo-input-box textarea-box">
+                        <i class="fa-regular fa-note-sticky" aria-hidden="true"></i>
+                        <textarea id="mensagem" name="mensagem" rows="3" placeholder="Algum cuidado especial, alergia ou temperamento do pet?"></textarea>
+                    </div>
+                </div>
 
-      <div class="grupo-campo">
-        <label for="whatsapp">WhatsApp / Telefone</label>
-        <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required>
-      </div>
-    </div>
-
-    <!-- Linha dupla: Data e Hora -->
-    <div class="linha-dupla">
-      <div class="grupo-campo">
-        <label for="data">Data Desejada</label>
-        <input type="date" id="idata" name="data" required>
-      </div>
-
-      <div class="grupo-campo">
-        <label for="hora">Horário Preferencial</label>
-        <input type="time" id="ihora" name="hora" required>
-      </div>
-    </div>
-
-    <!-- Observações -->
-    <div class="grupo-campo">
-      <label for="mensagem">Observações (opcional)</label>
-      <textarea id="mensagem" name="mensagem" rows="3" placeholder="Algum cuidado especial com o pet?"></textarea>
-    </div>
-
-    <!-- Botão de Envio (Estilo Orgânico) -->
-    <button type="submit" class="btn-enviar">Confirmar Agendamento</button>
-  </form>
-</section>
+                <button type="submit" class="btn-whatsapp-petis">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    Enviar Agendamento no WhatsApp
+                </button>
+            </form>
+        </section>
     </main>
-    
 
-    <!--Footer com informações de contato e meu Github-->
     <footer>
         <p>
             Horário de funcionamento: todos os dias das 9h às 18h. Entre em contato conosco:
         </p>
 
-        <a href="https://wa.me/#" target="_blank" aria-label="WhatsApp">
+        <a href="https://wa.me/5551999999999" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
             <i class="fa-brands fa-whatsapp" title="WhatsApp"></i>
         </a>
 
@@ -114,17 +325,69 @@
             <i class="fa-solid fa-square-envelope" title="E-mail"></i>
         </a>
 
-        <a href="https://github.com/evelineyara" target="_blank" aria-label="GitHub">
+        <a href="https://github.com/evelineyara" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <i class="fa-brands fa-github" title="GitHub"></i>
         </a>
 
-        <a href="https://linkedin.com/in/evelin-nayara" target="_blank" class="linkedin" aria-label="LinkedIn">
+        <a href="https://linkedin.com/in/evelin-nayara" target="_blank" rel="noopener noreferrer" class="linkedin" aria-label="LinkedIn">
             <i class="fa-brands fa-square-linkedin" title="LinkedIn"></i>
         </a>
 
         <p class="copyright">
-    &copy; 2026 Projeto Petis. Site fictício desenvolvido e reservado a Evelin Nayara.
+            &copy; 2026 Projeto Petis. Site fictício desenvolvido e reservado a Evelin Nayara.
         </p>
     </footer>
+
+    <script>
+        (function () {
+            const WHATSAPP_PETIS = "5551999999999"; // Substitua pelo número oficial (DDI + DDD + número)
+            const form = document.getElementById("form-agendamento-whatsapp");
+            const inputData = document.getElementById("idata");
+
+            if (inputData) {
+                const hoje = new Date();
+                const ano = hoje.getFullYear();
+                const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+                const dia = String(hoje.getDate()).padStart(2, "0");
+                inputData.min = `${ano}-${mes}-${dia}`;
+            }
+
+            function formatarDataBR(dataIso) {
+                if (!dataIso || !dataIso.includes("-")) return dataIso;
+                const [ano, mes, dia] = dataIso.split("-");
+                return `${dia}/${mes}/${ano}`;
+            }
+
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const nome = document.getElementById("inome").value.trim();
+                const pet = document.getElementById("ipet").value.trim();
+                const servico = document.getElementById("iservico").value;
+                const telefone = document.getElementById("whatsapp").value.trim();
+                const dataFormatada = formatarDataBR(document.getElementById("idata").value);
+                const hora = document.getElementById("ihora").value;
+                const obs = document.getElementById("mensagem").value.trim();
+
+                const linhas = [
+                    "Olá, *Petis*! Gostaria de solicitar um agendamento:",
+                    "",
+                    `*Tutor(a):* ${nome}`,
+                    `*Pet:* ${pet}`,
+                    `*Serviço:* ${servico}`,
+                    `*WhatsApp:* ${telefone}`,
+                    `*Data desejada:* ${dataFormatada}`,
+                    `*Horário preferencial:* ${hora}`
+                ];
+
+                if (obs) {
+                    linhas.push(`*Observações:* ${obs}`);
+                }
+
+                const url = `https://wa.me/${WHATSAPP_PETIS}?text=${encodeURIComponent(linhas.join("\n"))}`;
+                window.open(url, "_blank", "noopener,noreferrer");
+            });
+        })();
+    </script>
 </body>
 </html>
