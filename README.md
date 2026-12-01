@@ -27,6 +27,7 @@ Este projeto faz parte da minha evolução prática em **Análise e Desenvolvime
 * [ ] Adicionar capturas de tela da interface no README
 * [ ] Evoluir o formulário e interações com JavaScript
 * [ ] Integrar persistência de dados / back-end em etapas futuras do portfólio
+* [ ] Adicionar regras de negócio no formulário de agendamento, como negar o agendamento de horários/datas repetidas.
 
 ## Autora
 
