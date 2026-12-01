@@ -1,14 +1,17 @@
 @charset "UTF-8";
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cookie&family=Cossette+Titre:wght@400;700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Henny+Penny&family=Lobster&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Mansalva&family=Manufacturing+Consent&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Pacifico&family=Quicksand:wght@300..700&family=Shadows+Into+Light+Two&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap');
 
 :root {
-    --font-padrao: Quicksand, sans serif;
-    --font-padrao02: Nunito, sans serif;
+    --font-titulo: 'Quicksand', sans-serif;
+    --font-texto: 'Nunito', sans-serif;
 
     --marrom-escuro: #171313;
     --marrom-medio: #2c2727;
     --marrom-claro: #4f4a4a;
+    --borda-sutil: #3d3737;
+    --texto-principal: #f5f3f3;
+    --texto-secundario: #d6caca;
 }
 
 * {
@@ -19,52 +22,49 @@
 
 body {
     background-color: var(--marrom-escuro);
-    color: #f5f3f3;
+    color: var(--texto-principal);
+    font-family: var(--font-texto);
+    line-height: 1.6;
 }
 
-/* Garante que o conteúdo não fique escondido atrás de um header fixo */
 .servicos-main {
+    background-color: var(--marrom-escuro);
     position: relative;
     z-index: 1;
-    padding-top: 96px; /* Ajuste este valor se o seu header for mais alto ou mais baixo */
-}
-
-/* Garante contraste alto no cabeçalho da seção de serviços */
-.servicos-hero h2 {
-    color: #ffffff;
-}
-
-.hero-descricao,
-.eyebrow {
-    color: #e6dfdf;
+    min-height: 100vh;
+    padding: 120px 24px 80px;
 }
 
 .servicos-hero {
+    max-width: 760px;
+    margin: 0 auto 56px;
     text-align: center;
-    margin-bottom: 40px;
 }
 
 .eyebrow {
-    font-family: var(--font-padrao);
-    font-size: 0.9rem;
+    font-family: var(--font-titulo);
+    font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #d6caca;
-    margin-bottom: 8px;
+    letter-spacing: 0.12em;
+    color: var(--texto-secundario);
+    margin-bottom: 10px;
 }
 
 .servicos-hero h2 {
-    font-family: var(--font-padrao);
-    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-family: var(--font-titulo);
+    font-size: clamp(2.2rem, 4vw, 2.8rem);
+    font-weight: 700;
     color: #ffffff;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    line-height: 1.2;
 }
 
 .hero-descricao {
-    max-width: 620px;
-    margin: 0 auto 20px;
-    color: #dfd8d8;
+    max-width: 580px;
+    margin: 0 auto 24px;
+    font-size: 1.05rem;
+    color: var(--texto-secundario);
 }
 
 .aviso-agendamento {
@@ -73,70 +73,127 @@ body {
     gap: 10px;
     background-color: var(--marrom-medio);
     border: 1px solid var(--marrom-claro);
-    color: #ffffff;
-    padding: 10px 18px;
+    color: var(--texto-principal);
+    padding: 10px 20px;
     border-radius: 999px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.aviso-agendamento i {
+    color: var(--texto-secundario);
+    font-size: 1rem;
+}
+
+.servicos-container {
+    max-width: 1040px;
+    margin: 0 auto;
 }
 
 .cards-servicos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 24px;
-    margin-bottom: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 28px;
+    margin-bottom: 40px;
 }
 
 .card-servico {
     background-color: var(--marrom-medio);
-    border: 1px solid var(--marrom-claro);
-    border-radius: 14px;
-    padding: 28px 24px;
+    border: 1px solid var(--borda-sutil);
+    border-radius: 16px;
+    padding: 32px 28px;
     display: flex;
     flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-servico:hover {
+    transform: translateY(-4px);
+    border-color: var(--marrom-claro);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
 }
 
 .card-servico.destaque {
-    border-color: #b8aeae;
+    border: 1px solid #756b6b;
+    background: linear-gradient(180deg, #332d2d 0%, var(--marrom-medio) 100%);
+}
+
+/* Imagem ilustrativa dentro do card */
+.card-imagem {
+    width: 100%;
+    height: 190px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: var(--marrom-escuro);
+}
+
+.card-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.card-servico:hover .card-imagem img {
+    transform: scale(1.04);
 }
 
 .tag-servico {
     align-self: flex-start;
-    font-family: var(--font-padrao);
-    font-size: 0.8rem;
+    font-family: var(--font-titulo);
+    font-size: 0.78rem;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     background-color: var(--marrom-claro);
     color: #ffffff;
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 999px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
+}
+
+.card-servico.destaque .tag-servico {
+    background-color: #f5f3f3;
+    color: var(--marrom-escuro);
 }
 
 .card-servico h3 {
-    font-family: var(--font-padrao);
-    font-size: 1.45rem;
+    font-family: var(--font-titulo);
+    font-size: 1.55rem;
+    font-weight: 700;
     color: #ffffff;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .card-texto {
-    color: #dfd8d8;
-    font-size: 0.95rem;
-    margin-bottom: 18px;
+    color: var(--texto-secundario);
+    font-size: 0.96rem;
+    margin-bottom: 22px;
 }
 
 .lista-detalhes {
     list-style: none;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
 }
 
 .lista-detalhes li {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 0.92rem;
-    color: #f0ecec;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.94rem;
+    color: var(--texto-principal);
+}
+
+.lista-detalhes li i {
+    color: var(--texto-secundario);
+    margin-top: 4px;
+    font-size: 0.85rem;
 }
 
 .lista-detalhes li:last-child {
@@ -145,9 +202,9 @@ body {
 
 .obs-agendamento {
     margin-top: auto;
-    font-size: 0.85rem;
-    color: #cfc6c6;
-    margin-bottom: 12px;
+    font-size: 0.84rem;
+    color: #b5aaaa;
+    margin-bottom: 14px;
     text-align: center;
 }
 
@@ -155,72 +212,87 @@ body {
     display: block;
     text-align: center;
     text-decoration: none;
-    font-family: var(--font-padrao);
+    font-family: var(--font-titulo);
     font-weight: 700;
-    padding: 12px 18px;
+    font-size: 0.98rem;
+    padding: 14px 20px;
     border-radius: 10px;
-    background-color: #ffffff;
+    background-color: #f5f3f3;
     color: var(--marrom-escuro);
-    transition: opacity 0.2s ease, background-color 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-agendar:hover {
-    opacity: 0.9;
+    background-color: #ffffff;
+    transform: translateY(-1px);
 }
 
 .btn-secundario {
     background-color: transparent;
-    color: #ffffff;
-    border: 1px solid #d6caca;
+    color: #f5f3f3;
+    border: 1px solid var(--marrom-claro);
 }
 
 .btn-secundario:hover {
     background-color: var(--marrom-claro);
-    opacity: 1;
+    border-color: #6e6767;
+    color: #ffffff;
 }
 
 .info-tele-busca {
     background-color: var(--marrom-medio);
-    border: 1px solid var(--marrom-claro);
-    border-radius: 14px;
-    padding: 24px;
+    border: 1px solid var(--borda-sutil);
+    border-radius: 16px;
+    padding: 32px 28px;
 }
 
 .info-tele-busca h3 {
-    font-family: var(--font-padrao);
-    font-size: 1.25rem;
+    font-family: var(--font-titulo);
+    font-size: 1.3rem;
     color: #ffffff;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .info-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
 }
 
 .info-grid h4 {
-    font-family: var(--font-padrao);
-    font-size: 1rem;
+    font-family: var(--font-titulo);
+    font-size: 1.05rem;
     color: #ffffff;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+}
+
+.info-grid h4 i {
+    color: var(--texto-secundario);
 }
 
 .info-grid p {
-    font-size: 0.92rem;
-    color: #dfd8d8;
+    font-size: 0.94rem;
+    color: var(--texto-secundario);
 }
 
 @media (max-width: 600px) {
     .servicos-main {
-        padding: 28px 16px 48px;
+        padding: 100px 16px 56px;
     }
 
     .aviso-agendamento {
         border-radius: 12px;
         text-align: left;
+        padding: 12px 16px;
+    }
+
+    .card-servico,
+    .info-tele-busca {
+        padding: 24px 20px;
     }
 }
