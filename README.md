@@ -19,3 +19,15 @@ O **Petis** foi desenvolvido para apresentar os serviços e a proposta de um pet
 * **HTML5** (62% do repositório) — estruturação semântica das páginas
 * **CSS3** (38% do repositório) — estilização modular (`style.css`, `header.css`, `produtos.css`, `servicos.css`, `formulario.css`) e ajustes de responsividade
 * **Git, GitHub & GitHub Pages** — versionamento contínuo e deploy estático
+
+## Evolução e próximos passos
+
+Este projeto faz parte da minha evolução prática em **Análise e Desenvolvimento de Sistemas (PUCRS)** e na construção do meu portfólio para **estágio em Desenvolvimento Full-Stack**.
+
+* [ ] 
+* [ ] Evoluir o formulário e interações com JavaScript
+* [ ] Integrar persistência de dados / back-end em etapas futuras do portfólio
+
+## Autora
+
+**Evelin Nayara** · [LinkedIn](https://www.linkedin.com/in/evelin-nayara/) · [GitHub](https://github.com/evelineyara)
