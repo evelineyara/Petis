@@ -7,7 +7,6 @@ Site institucional e de atendimento para um petshop focado em **produtos 100% ve
 ---
 
 ## Sobre o projeto
-
 O **Petis** foi desenvolvido para apresentar os serviços e a proposta de um petshop voltado ao cuidado animal com responsabilidade e atenção individualizada, reunindo navegação entre páginas dedicadas, layout responsivo e formulário para agendamento simples.
 
 ### Estrutura e páginas
@@ -19,7 +18,6 @@ O **Petis** foi desenvolvido para apresentar os serviços e a proposta de um pet
 ---
 
 ## Tecnologias e organização
-
 * **HTML5** (62% do repositório) — estruturação semântica das páginas
 * **CSS3** (38% do repositório) — estilização modular (`style.css`, `header.css`, `produtos.css`, `servicos.css`, `formulario.css`) e ajustes de responsividade
 * **Git, GitHub & GitHub Pages** — versionamento contínuo e deploy estático
