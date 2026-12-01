@@ -20,11 +20,24 @@ O **Petis** foi desenvolvido para apresentar os serviços e a proposta de um pet
 * **CSS3** (38% do repositório) — estilização modular (`style.css`, `header.css`, `produtos.css`, `servicos.css`, `formulario.css`) e ajustes de responsividade
 * **Git, GitHub & GitHub Pages** — versionamento contínuo e deploy estático
 
-| Página Inicial Desktop | Página Inicial Mobile |
-| :---: | :---: |
-| <img width="1800" height="800" alt="petis-inicial" src="https://github.com/user-attachments/assets/24216ca2-8501-407d-aebe-1957ac7395b2" />
- | <img width="400" height="700" alt="petis-mobile" src="https://github.com/user-attachments/assets/91699b94-9bbb-42fc-8f24-64afa8a43188" />
-|
+## Página Inicial Desktop
+<img width="1882" height="875" alt="petis-inicial" src="https://github.com/user-attachments/assets/5a873f53-5680-4853-b8d9-b407ba3886b6" />
+
+## Página Inicial Mobile
+<img width="339" height="638" alt="petis-mobile" src="https://github.com/user-attachments/assets/8b10db15-ba41-4630-a76f-0cbeebf96dea" />
+
+## Produtos Desktop
+<img width="1867" height="870" alt="petis-produtos" src="https://github.com/user-attachments/assets/180072d5-1d09-4b89-af9e-9b54ee5df6b2" />
+
+## Produtos Mobile
+<img width="344" height="647" alt="petis-produtos mobile" src="https://github.com/user-attachments/assets/ad068b1c-d7ec-4477-b34c-81adbe71db57" />
+
+## Serviços Desktop
+<img width="1885" height="882" alt="petis-servicos" src="https://github.com/user-attachments/assets/4662697b-da9b-40e5-9eeb-a9598c93760a" />
+
+## Serviços Mobile
+<img width="320" height="626" alt="petis-servicos mobile" src="https://github.com/user-attachments/assets/707fd64f-aef4-40cf-9e57-6243d6f555f4" />
+
 
 ## Evolução e próximos passos
 
