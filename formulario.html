@@ -140,20 +140,65 @@
             &copy; 2026 Projeto Petis. Site fictício desenvolvido e reservado a Evelin Nayara.
         </p>
     </footer>
-
-    <script>
+   <script>
         (function () {
             const WHATSAPP_PETIS = "5551999999999"; // Substitua pelo número oficial (DDI + DDD + número)
-            const form = document.getElementById("form-agendamento-whatsapp");
-            const inputData = document.getElementById("idata");
+            const STORAGE_KEY = "petis_agendamentos_v1";
 
-            if (inputData) {
-                const hoje = new Date();
-                const ano = hoje.getFullYear();
-                const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-                const dia = String(hoje.getDate()).padStart(2, "0");
-                inputData.min = `${ano}-${mes}-${dia}`;
+            const form = document.getElementById("form-agendamento-whatsapp");
+            const inputNome = document.getElementById("inome");
+            const inputPet = document.getElementById("ipet");
+            const selectServico = document.getElementById("iservico");
+            const inputTelefone = document.getElementById("whatsapp");
+            const inputData = document.getElementById("idata");
+            const inputHora = document.getElementById("ihora");
+            const inputObs = document.getElementById("mensagem");
+
+            // Cria uma área de feedback visual logo acima do botão de envio
+            const feedbackBox = document.createElement("div");
+            feedbackBox.setAttribute("role", "alert");
+            feedbackBox.style.display = "none";
+            feedbackBox.style.padding = "12px 14px";
+            feedbackBox.style.borderRadius = "10px";
+            feedbackBox.style.marginBottom = "12px";
+            feedbackBox.style.fontSize = "0.95rem";
+            feedbackBox.style.fontWeight = "600";
+
+            const botaoSubmit = form.querySelector('button[type="submit"]');
+            form.insertBefore(feedbackBox, botaoSubmit);
+
+            function mostrarFeedback(mensagem, tipo = "erro") {
+                feedbackBox.textContent = mensagem;
+                feedbackBox.style.display = "block";
+                if (tipo === "erro") {
+                    feedbackBox.style.backgroundColor = "#fde8e8";
+                    feedbackBox.style.color = "#9b1c1c";
+                    feedbackBox.style.border = "1px solid #f8b4b4";
+                } else {
+                    feedbackBox.style.backgroundColor = "#def7ec";
+                    feedbackBox.style.color = "#03543f";
+                    feedbackBox.style.border = "1px solid #84e1bc";
+                }
             }
+
+            function limparFeedback() {
+                feedbackBox.textContent = "";
+                feedbackBox.style.display = "none";
+            }
+
+            // Define data mínima como hoje (ou 01/01/2026 se hoje for anterior a 2026)
+            const hoje = new Date();
+            const anoAtual = hoje.getFullYear();
+            const mesAtual = String(hoje.getMonth() + 1).padStart(2, "0");
+            const diaAtual = String(hoje.getDate()).padStart(2, "0");
+            const hojeIso = `${anoAtual}-${mesAtual}-${diaAtual}`;
+            inputData.min = hojeIso < "2026-01-01" ? "2026-01-01" : hojeIso;
+
+            // Permite apenas números no telefone e limita a 11 dígitos (DDD + 9 dígitos do celular)
+            inputTelefone.addEventListener("input", function () {
+                const apenasDigitos = inputTelefone.value.replace(/\D/g, "").slice(0, 11);
+                inputTelefone.value = apenasDigitos;
+            });
 
             function formatarDataBR(dataIso) {
                 if (!dataIso || !dataIso.includes("-")) return dataIso;
@@ -161,24 +206,106 @@
                 return `${dia}/${mes}/${ano}`;
             }
 
+            function obterAgendamentosSalvos() {
+                try {
+                    const dados = localStorage.getItem(STORAGE_KEY);
+                    return dados ? JSON.parse(dados) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function salvarAgendamento(dataIso, hora) {
+                const lista = obterAgendamentosSalvos();
+                lista.push({ data: dataIso, hora: hora });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+            }
+
+            function validarDataEHora(dataIso, hora) {
+                if (!dataIso || !hora) {
+                    return "Preencha a data e o horário desejados.";
+                }
+
+                // dataIso vem no formato "YYYY-MM-DD"
+                const [anoStr, mesStr, diaStr] = dataIso.split("-");
+                const ano = Number(anoStr);
+                const mes = Number(mesStr);
+                const dia = Number(diaStr);
+
+                // Regra: somente a partir de 2026
+                if (ano < 2026) {
+                    return "As datas para agendamento são permitidas apenas a partir do ano de 2026.";
+                }
+
+                // Evita data no passado
+                if (dataIso < hojeIso) {
+                    return "Não é possível agendar uma data que já passou.";
+                }
+
+                // Regras de teste: todo dia 20 e todo dia 24/02 indisponíveis
+                if (dia === 20 || (dia === 24 && mes === 2)) {
+                    return `A data ${formatarDataBR(dataIso)} não está disponível para agendamento.`;
+                }
+
+                // Verifica se já existe agendamento nessa mesma data e horário
+                const agendamentos = obterAgendamentosSalvos();
+                const jaOcupado = agendamentos.some(
+                    (item) => item.data === dataIso && item.hora === hora
+                );
+
+                if (jaOcupado) {
+                    return `O horário das ${hora} no dia ${formatarDataBR(dataIso)} já foi agendado e não está disponível.`;
+                }
+
+                return null; // Tudo certo!
+            }
+
             form.addEventListener("submit", function (event) {
                 event.preventDefault();
+                limparFeedback();
 
-                const nome = document.getElementById("inome").value.trim();
-                const pet = document.getElementById("ipet").value.trim();
-                const servico = document.getElementById("iservico").value;
-                const telefone = document.getElementById("whatsapp").value.trim();
-                const dataFormatada = formatarDataBR(document.getElementById("idata").value);
-                const hora = document.getElementById("ihora").value;
-                const obs = document.getElementById("mensagem").value.trim();
+                const nome = inputNome.value.trim();
+                const pet = inputPet.value.trim();
+                const servico = selectServico.value;
+                const telefoneLimpo = inputTelefone.value.replace(/\D/g, "");
+                const dataIso = inputData.value;
+                const hora = inputHora.value;
+                const obs = inputObs.value.trim();
 
+                // 1. Campos obrigatórios
+                if (!nome || !pet || !servico || !telefoneLimpo || !dataIso || !hora) {
+                    mostrarFeedback("Por favor, preencha todos os campos obrigatórios.");
+                    return;
+                }
+
+                // 2. Telefone: apenas números, DDD (2) + celular de 9 dígitos (começando com 9) = 11 dígitos
+                if (telefoneLimpo.length !== 11 || telefoneLimpo[2] !== "9") {
+                    mostrarFeedback(
+                        "Informe um número de celular válido com DDD e 9 dígitos (apenas números, ex.: 51999999999)."
+                    );
+                    inputTelefone.focus();
+                    return;
+                }
+
+                // 3. Data e hora
+                const erroDataHora = validarDataEHora(dataIso, hora);
+                if (erroDataHora) {
+                    mostrarFeedback(erroDataHora);
+                    return;
+                }
+
+                // Salva data/hora para impedir repetição em novos envios
+                salvarAgendamento(dataIso, hora);
+                mostrarFeedback("Horário disponível! Abrindo o WhatsApp com os dados do agendamento...", "sucesso");
+
+                const dataFormatada = formatarDataBR(dataIso);
                 const linhas = [
                     "Olá, *Petis*! Gostaria de solicitar um agendamento:",
                     "",
                     `*Tutor(a):* ${nome}`,
                     `*Pet:* ${pet}`,
                     `*Serviço:* ${servico}`,
-                    `*WhatsApp:* ${telefone}`,
+                    `*WhatsApp:* ${telefoneLimpo}`,
                     `*Data desejada:* ${dataFormatada}`,
                     `*Horário preferencial:* ${hora}`
                 ];
@@ -192,5 +319,7 @@
             });
         })();
     </script>
+
+<script src="JS/formulario.js" defer></script>
 </body>
 </html>
