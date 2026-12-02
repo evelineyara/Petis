@@ -1,27 +1,17 @@
 @charset "UTF-8";
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cookie&family=Cossette+Titre:wght@400;700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Henny+Penny&family=Lobster&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Mansalva&family=Manufacturing+Consent&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Pacifico&family=Quicksand:wght@300..700&family=Shadows+Into+Light+Two&display=swap');
-
-:root {
-    --font-padrao: Quicksand, sans serif;
-    --font-padrao02: Nunito, sans serif;
-
-    --marrom-escuro: #171313;
-    --marrom-medio: #2c2727;
-    --marrom-claro: #4f4a4a;
-}
-
 /* Fundo dinâmico ocupando toda a área principal da página */
 #pagina-produtos {
     min-height: 100vh;
     padding: 120px 20px 60px 20px;
-    background-image: 
+    background-color: var(--marrom-escuro);
+    background-image:
         linear-gradient(rgba(23, 19, 19, 0.72), rgba(23, 19, 19, 0.85)),
-        var(--bg-atual);
+        var(--bg-atual, url('../imagens/acessorios/fundo-produtos.jpg'));
     background-size: cover;
     background-position: center;
-    background-attachment: fixed; /* Efeito elegante ao rolar */
-    transition: background-image 0.4s ease-in-out;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 .produtos-hero {
@@ -93,17 +83,4 @@
 
 .aba-conteudo.active {
     display: block;
-}
-
-/* Responsividade no celular */
-@media (max-width: 600px) {
-    #pagina-produtos {
-        padding: 96px 14px 40px 14px;
-        background-attachment: scroll; /* Evita travamentos de fundo em alguns navegadores mobile */
-    }
-
-    .tab-btn {
-        width: 100%;
-        max-width: 320px;
-    }
 }

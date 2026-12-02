@@ -1,0 +1,117 @@
+@charset "UTF-8";
+
+/* --- Tablets / Telas intermediárias (até 768px) --- */
+@media (max-width: 768px) {
+    main {
+        padding: 92px 12px 0 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 36px 20px 0 20px;
+        gap: 20px;
+    }
+
+    .petis-texto {
+        max-width: 100%;
+        padding-bottom: 8px;
+    }
+
+    .petis-imagem {
+        align-self: center;
+        width: 100%;
+    }
+
+    .petis-imagem img,
+    .gatinho {
+        max-height: 280px;
+    }
+
+    .sobre-container {
+        padding: 2rem 12px 16px 12px;
+    }
+
+    .cards-grid {
+        padding: 0;
+        margin-bottom: 20px;
+    }
+
+    .localizacao {
+        margin: 16px auto 0 auto;
+        padding: 18px 16px;
+    }
+}
+
+/* --- Smartphones / Celulares (até 600px) --- */
+@media (max-width: 600px) {
+    /* Header / Navbar */
+    nav,
+    .navbar {
+        padding: 0 20px;
+        gap: 12px;
+        height: 76px;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+
+    .navbar .logo {
+        font-size: 1.4rem;
+    }
+
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .navbar a {
+        font-size: 0.88rem;
+    }
+
+    /* Produtos */
+    #pagina-produtos {
+        padding: 96px 14px 40px 14px;
+        background-attachment: scroll;
+    }
+
+    .tab-btn {
+        width: 100%;
+        max-width: 320px;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* Serviços */
+    .servicos-main {
+        padding: 100px 16px 56px;
+    }
+
+    .aviso-agendamento {
+        border-radius: 12px;
+        text-align: left;
+        padding: 12px 16px;
+    }
+
+    .card-servico,
+    .info-tele-busca {
+        padding: 24px 20px;
+    }
+
+    /* Formulário de Agendamento */
+    .linha-dupla {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .agendamento-container {
+        margin: 12px auto 32px auto;
+        padding: 22px 16px;
+        border-radius: 18px;
+    }
+
+    .grupo-campo input,
+    .grupo-campo select,
+    .grupo-campo textarea {
+        font-size: 16px;
+    }
+}

@@ -6,9 +6,10 @@
     <title>Produtos | Petis</title>
     <link rel="shortcut icon" href="imagens/favicon.ico" type="image/x-icon">
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="header.css">
-    <link rel="stylesheet" href="produtos.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/header.css">
+    <link rel="stylesheet" href="CSS/produtos.css">
+    <link rel="stylesheet" href="CSS/media-queries.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
@@ -33,22 +34,22 @@
         </nav>
     </header>
 
-<main id="pagina-produtos" style="--bg-atual: url('imagens/produtos01.jpg');">
+<main id="pagina-produtos" style="--bg-atual: url('../imagens/acessorios/fundo-produtos.jpg');">
     <section class="produtos-hero">
         <h1 class="titulo-pagina">Produtos</h1>
         <p class="subtitulo-produtos">Categorias:</p>
 
         <!-- Botões de Categorias Clicáveis -->
         <div class="categorias-tabs" role="tablist">
-            <button class="tab-btn active" data-categoria="acessorios" data-bg="imagens/produtos01.jpg">
+            <button class="tab-btn active" data-categoria="acessorios" data-bg="../imagens/acessorios/fundo-produtos.jpg">
                 Acessórios
             </button>
 
-            <button class="tab-btn" data-categoria="racoes" data-bg="imagens/racao/fundo.racao.jpg">
+            <button class="tab-btn" data-categoria="racoes" data-bg="../imagens/racao/fundo-racao.jpg">
                 Rações não perecíveis
             </button>
 
-            <button class="tab-btn" data-categoria="higiene" data-bg="imagens/higiene/fundo.higiene.jpg">
+            <button class="tab-btn" data-categoria="higiene" data-bg="../imagens/higiene/fundo-higiene.jpg">
                 Itens de higiene e limpeza
             </button>
         </div>
@@ -62,7 +63,7 @@
         <div class="aba-conteudo active" id="acessorios">
             <div class="cards-grid">
                 <article class="card">
-                    <img src="imagens/acessorios/cama.premuim.jpg" alt="Cama Premium" class="card-img">
+                    <img src="imagens/acessorios/cama-premium.jpg" alt="Cama Premium" class="card-img">
                     <div class="card-conteudo">
                         <h3>Cama Premium</h3>
                         <p>$159.99 | Cama estofada com algodão de alta qualidade. Disponível nas cores: Cinza, Rosa, Azul e Preto.</p>
@@ -78,7 +79,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/acessorios/cama.simples.jpg" alt="Cama Simples" class="card-img">
+                    <img src="imagens/acessorios/cama-simples.jpg" alt="Cama Simples" class="card-img">
                     <div class="card-conteudo">
                         <h3>Cama Simples</h3>
                         <p>$59.99 | Cama simples estufada com algodão. Disponível nas cores: Vermelho, Rosa, Azul e Preto.</p>
@@ -86,7 +87,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/acessorios/cama.concha.jpg" alt="Cama Concha" class="card-img">
+                    <img src="imagens/acessorios/cama-concha.jpg" alt="Cama Concha" class="card-img">
                     <div class="card-conteudo">
                         <h3>Cama Concha</h3>
                         <p>$59.99 | Cama em concha decorada, estufada com algodão. Disponível nas cores: Rosa, Azul, Verde, Preto e Laranja.</p>
@@ -94,7 +95,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/acessorios/comedouro.madeira.jpg" alt="Comedouro/Bebedouro" class="card-img">
+                    <img src="imagens/acessorios/comedouro-madeira.jpg" alt="Comedouro/Bebedouro" class="card-img">
                     <div class="card-conteudo">
                         <h3>Comedouro/Bebedouro</h3>
                         <p>$19.99 | Comedouro ou Bebedouro de madeira simples. Disponível nas cores: Branco, Marrom, Rosa, Azul e Preto.</p>
@@ -102,7 +103,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/acessorios/comedouro.metal.jpg" alt="Comedouro/Bebedouro Metal" class="card-img">
+                    <img src="imagens/acessorios/comedouro-metal.jpg" alt="Comedouro/Bebedouro Metal" class="card-img">
                     <div class="card-conteudo">
                         <h3>Comedouro/Bebedouro Metal</h3>
                         <p>$29.99 | Comedouro/Bebedouro de Metal térmico.</p>
@@ -110,7 +111,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/acessorios/comedouro.simples.jpg" alt="Comedouro/Bebedouro Simples" class="card-img">
+                    <img src="imagens/acessorios/comedouro-simples.jpg" alt="Comedouro/Bebedouro Simples" class="card-img">
                     <div class="card-conteudo">
                         <h3>Comedouro/Bebedouro Simples</h3>
                         <p>$19.99 | Comedouro/Bebedouro de plástico. Disponível nas cores: Azul pastel, Rosa pastel, Branco e Preto.</p>
@@ -139,7 +140,7 @@
         <div class="aba-conteudo" id="racoes">
             <div class="cards-grid">
                 <article class="card">
-                    <img src="imagens/racao/racao.carne.jpg" alt="Ração Carne Premium" class="card-img">
+                    <img src="imagens/racao/racao-carne.jpg" alt="Ração Carne Premium" class="card-img">
                     <div class="card-conteudo">
                         <h3>Ração Carne Premium</h3>
                         <p>1kg - $59.99 | Ração Carne Premium para Cães e Gatos. Super saborosa rica em fibras e proteínas.</p>
@@ -147,7 +148,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/racao/racao.frango.jpg" alt="Ração Frango Premium" class="card-img">
+                    <img src="imagens/racao/racao-frango.jpg" alt="Ração Frango Premium" class="card-img">
                     <div class="card-conteudo">
                         <h3>Ração Frango Premium</h3>
                         <p>1kg - $59.99 | Ração Frango Premium para Cães e Gatos. Super saborosa rica em proteínas.</p>
@@ -155,7 +156,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/racao/racao.mix.jpg" alt="Ração Mix Premium" class="card-img">
+                    <img src="imagens/racao/racao-mix.jpg" alt="Ração Mix Premium" class="card-img">
                     <div class="card-conteudo">
                         <h3>Ração Mix Premium</h3>
                         <p>1kg - $69.99 | Ração Mix Premium para Cães e Gatos. Super saborosa mistura de Frango, Carne e Vegetais mistos.</p>
@@ -163,7 +164,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/racao/petisco.carne.jpg" alt="Petisco Carne" class="card-img">
+                    <img src="imagens/racao/petisco-carne.jpg" alt="Petisco Carne" class="card-img">
                     <div class="card-conteudo">
                         <h3>Petisco Carne</h3>
                         <p>1kg - $29.99 | Petisco de Carne para Cães e Gatos. Super saboroso rico em fíbras e proteínas.</p>
@@ -171,7 +172,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/racao/petisco.frango.jpg" alt="Petisco Frango" class="card-img">
+                    <img src="imagens/racao/petisco-frango.jpg" alt="Petisco Frango" class="card-img">
                     <div class="card-conteudo">
                         <h3>Petisco Frango</h3>
                         <p>1kg - $29.99 | Petisco de Frango para Cães e Gatos. Super saboroso rico em proteínas.</p>
@@ -179,7 +180,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/racao/petisco.colorido.jpg" alt="Petisco Colorido" class="card-img">
+                    <img src="imagens/racao/petisco-colorido.jpg" alt="Petisco Colorido" class="card-img">
                     <div class="card-conteudo">
                         <h3>Petisco Colorido</h3>
                         <p>1kg - $39.99 | Petisco Colorido, para Cães e Gatos. Mix de Vegetais super saboroso.</p>
@@ -192,7 +193,7 @@
         <div class="aba-conteudo" id="higiene">
             <div class="cards-grid">
                 <article class="card">
-                    <img src="imagens/higiene/kitbanho.gato.jpg" alt="Kit banho de Gato" class="card-img">
+                    <img src="imagens/higiene/kitbanho-gato.jpg" alt="Kit banho de Gato" class="card-img">
                     <div class="card-conteudo">
                         <h3>Kit banho de Gato</h3>
                         <p>$159.99 | Shampoo, 400ml + Máscara condicionante, 400ml - Para Gatos.</p>
@@ -208,7 +209,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/higiene/sabonete.barra.jpg" alt="Sabonete Capim Limão" class="card-img">
+                    <img src="imagens/higiene/sabonete-barra.jpg" alt="Sabonete Capim Limão" class="card-img">
                     <div class="card-conteudo">
                         <h3>Sabonete Capim Limão</h3>
                         <p>$9.99 | Sabonete Capim Limão - Efeito calmante e refrescante para todos os pets.</p>
@@ -224,7 +225,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/higiene/shampoo.neutro.jpg" alt="Shampoo Neutro" class="card-img">
+                    <img src="imagens/higiene/shampoo-neutro.jpg" alt="Shampoo Neutro" class="card-img">
                     <div class="card-conteudo">
                         <h3>Shampoo Neutro</h3>
                         <p>$19.99 | Shampoo Neutro para Cães e Gatos, 700ml.</p>
@@ -232,7 +233,7 @@
                 </article>
 
                 <article class="card">
-                    <img src="imagens/higiene/tira.odor.jpg" alt="Tira Odor" class="card-img">
+                    <img src="imagens/higiene/tira-odor.jpg" alt="Tira Odor" class="card-img">
                     <div class="card-conteudo">
                         <h3>Tira Odor</h3>
                         <p>$9.99 | Tira Odor de xixi, para todos os pets.</p>
@@ -242,35 +243,7 @@
         </div>
     </section>
 
-    <script>
-        const botoesCategoria = document.querySelectorAll('.tab-btn');
-        const abasConteudo = document.querySelectorAll('.aba-conteudo');
-        const mainProdutos = document.getElementById('pagina-produtos');
-
-        botoesCategoria.forEach(botao => {
-            botao.addEventListener('click', () => {
-                // 1. Remove 'active' de todos os botões e adiciona no clicado
-                botoesCategoria.forEach(btn => btn.classList.remove('active'));
-                botao.classList.add('active');
-
-                // 2. Troca a imagem de fundo do <main> usando a variável CSS
-                const novaImagem = botao.getAttribute('data-bg');
-                mainProdutos.style.setProperty('--bg-atual', `url('${novaImagem}')`);
-
-                // 3. Esconde todas as abas e mostra apenas a correspondente
-                const alvo = botao.getAttribute('data-categoria');
-                abasConteudo.forEach(aba => {
-                    aba.classList.remove('active');
-                    if (aba.id === alvo) {
-                        aba.classList.add('active');
-                    }
-                });
-            });
-        });
-    </script>
-</main>
-
- <!--Footer com informações de contato e meu Github-->
+<!--Footer com informações de contato e meu Github-->
     <footer>
         <p>
             Horário de funcionamento: todos os dias das 9h às 18h. Entre em contato conosco:
@@ -293,8 +266,37 @@
         </a>
 
         <p class="copyright">
-    &copy; 2026 Projeto Petis. Site fictício desenvolvido e reservado a Evelin Nayara.
+            &copy; 2026 Projeto Petis. Site fictício desenvolvido e reservado a Evelin Nayara.
         </p>
     </footer>
+
+    <script>
+        const botoesCategoria = document.querySelectorAll('.tab-btn');
+        const abasConteudo = document.querySelectorAll('.aba-conteudo');
+        const mainProdutos = document.getElementById('pagina-produtos');
+
+        botoesCategoria.forEach(botao => {
+            botao.addEventListener('click', () => {
+                // 1. Remove 'active' de todos os botões e adiciona no clicado
+                botoesCategoria.forEach(btn => btn.classList.remove('active'));
+                botao.classList.add('active');
+
+                // 2. Troca a imagem de fundo do <main> usando a variável CSS
+                const novaImagem = botao.getAttribute('data-bg');
+                if (novaImagem && mainProdutos) {
+                    mainProdutos.style.setProperty('--bg-atual', `url("${novaImagem}")`);
+                }
+
+                // 3. Esconde todas as abas e mostra apenas a correspondente
+                const alvo = botao.getAttribute('data-categoria');
+                abasConteudo.forEach(aba => {
+                    aba.classList.remove('active');
+                    if (aba.id === alvo) {
+                        aba.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>

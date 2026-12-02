@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cookie&family=Cossette+Titre:wght@400;700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Henny+Penny&family=Lobster&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Mansalva&family=Manufacturing+Consent&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Pacifico&family=Quicksand:wght@300..700&family=Shadows+Into+Light+Two&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap');
 
 :root {
     --font-padrao: 'Quicksand', sans-serif;
@@ -167,37 +167,6 @@ main {
     animation: none;
 }
 
-/* ----- Mobile ----- */
-@media (max-width: 768px) {
-    main {
-        padding: 92px 12px 0px 12px;
-        /* 76px do header + 16px de "respiro" */
-    }
-
-    .hero {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 36px 20px 0 20px;
-        gap: 20px;
-    }
-
-    .petis-texto {
-        max-width: 100%;
-        padding-bottom: 8px;
-    }
-
-    .petis-imagem {
-        align-self: center;
-        width: 100%;
-    }
-
-    .petis-imagem img,
-    .gatinho {
-        max-height: 280px;
-    }
-}
-
 /* --- SOBRE A PETIS & CARDS --- */
 .sobre {
     margin-top: 0;
@@ -315,22 +284,6 @@ main {
     margin-bottom: 24px;
 }
 
-@media (max-width: 768px) {
-    .sobre-container {
-        padding: 2rem 12px 16px 12px; /* Mesma margem lateral do .hero no mobile */
-    }
-
-    .cards-grid {
-        padding: 0;
-        margin-bottom: 20px;
-    }
-
-    .localizacao {
-        margin: 16px auto 0 auto;
-        padding: 18px 16px;
-    }
-}
-
 /* --- AGENDAMENTO --- */
 .agendamento-container {
     max-width: 600px;
@@ -424,18 +377,6 @@ main {
     border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(74, 21, 75, 0.3);
-}
-
-@media (max-width: 600px) {
-    .linha-dupla {
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .agendamento-container {
-        margin: 20px;
-        padding: 20px 15px;
-    }
 }
 
 /* --- FOOTER --- */
