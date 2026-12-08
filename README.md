@@ -64,9 +64,9 @@ O **Petis** foi desenvolvido para apresentar os serviços e a proposta de um pet
 Este projeto faz parte da minha evolução prática em **Análise e Desenvolvimento de Sistemas (PUCRS)** e na construção do meu portfólio para **estágio em Desenvolvimento Full-Stack**.
 
 - [x] Adicionar capturas de tela responsivas (Desktop e Mobile) no README
-- [ ] Evoluir o formulário e interações com JavaScript
-- [ ] Integrar persistência de dados / back-end em etapas futuras do portfólio
-- [ ] Adicionar regras de negócio no formulário de agendamento, como negar o agendamento de horários/datas repetidas.
+- [x] Evoluir o formulário e interações com JavaScript
+- [ ] Integrar persistência de dados / back-end
+- [x] Adicionar regras de negócio no formulário de agendamento, como negar o agendamento de horários/datas repetidas.
 
 ## Autora
 
