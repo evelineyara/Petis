@@ -41,6 +41,15 @@
 
         <!-- Botões de Categorias Clicáveis -->
         <div class="categorias-tabs" role="tablist">
+
+            <div class="busca-produtos-box">
+                <label for="input-busca-produto" class="sr-only">Buscar produto</label>
+
+                <input type="search" id="input-busca-produto" placeholder="Buscar por nome ou descrição (ex.: cama, algodão, ração, 1kg)...">
+                
+                <button type="button" id="btn-limpar-busca" class="btn-limpar-busca" aria-label="Limpar busca">&times;</button>
+            </div>
+
             <button class="tab-btn active" data-categoria="acessorios" data-bg="../imagens/acessorios/fundo-produtos.jpg">
                 Acessórios
             </button>
@@ -58,79 +67,123 @@
     <!-- Conteúdo das Abas com os Cards -->
     <section class="produtos-container">
         
-        <!-- ABA 1: ACESSÓRIOS
-         (Visível por padrão) -->
+        <!-- ABA 1: ACESSÓRIOS (Visível por padrão) -->
         <div class="aba-conteudo active" id="acessorios">
             <div class="cards-grid">
-                <article class="card">
+                <article class="card"
+                    data-nome="Cama Premium"
+                    data-preco="159.99"
+                    data-imagem="imagens/acessorios/cama-premium.jpg"
+                    data-descricao="Cama estofada com algodão de alta qualidade."
+                    data-cores="Cinza, Rosa, Azul, Preto">
                     <img src="imagens/acessorios/cama-premium.jpg" alt="Cama Premium" class="card-img">
                     <div class="card-conteudo">
                         <h3>Cama Premium</h3>
-                        <p>$159.99 | Cama estofada com algodão de alta qualidade. Disponível nas cores: Cinza, Rosa, Azul e Preto.</p>
+                        <p>R$ 159,99 | Cama estofada com algodão de alta qualidade. Disponível nas cores: Cinza, Rosa, Azul e Preto.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Manta Algodão"
+                    data-preco="39.99"
+                    data-imagem="imagens/acessorios/cobertinha.jpg"
+                    data-descricao="Manta algodão impermeável para proteger seu pet do frio."
+                    data-cores="Creme, Cinza, Rosa, Azul, Preto">
                     <img src="imagens/acessorios/cobertinha.jpg" alt="Cobertinha" class="card-img">
                     <div class="card-conteudo">
                         <h3>Manta Algodão</h3>
-                        <p>$39.99 | Manta algodão impermeável para proteger seu pet do frio. Disponível nas cores: Creme, Cinza, Rosa, Azul e Preto.</p>
+                        <p>R$ 39,99 | Manta algodão impermeável para proteger seu pet do frio. Disponível nas cores: Creme, Cinza, Rosa, Azul e Preto.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Cama Simples"
+                    data-preco="59.99"
+                    data-imagem="imagens/acessorios/cama-simples.jpg"
+                    data-descricao="Cama simples estufada com algodão."
+                    data-cores="Vermelho, Rosa, Azul, Preto">
                     <img src="imagens/acessorios/cama-simples.jpg" alt="Cama Simples" class="card-img">
                     <div class="card-conteudo">
                         <h3>Cama Simples</h3>
-                        <p>$59.99 | Cama simples estufada com algodão. Disponível nas cores: Vermelho, Rosa, Azul e Preto.</p>
+                        <p>R$ 59,99 | Cama simples estufada com algodão. Disponível nas cores: Vermelho, Rosa, Azul e Preto.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Cama Concha"
+                    data-preco="59.99"
+                    data-imagem="imagens/acessorios/cama-concha.jpg"
+                    data-descricao="Cama em concha decorada, estufada com algodão."
+                    data-cores="Rosa, Azul, Verde, Preto, Laranja">
                     <img src="imagens/acessorios/cama-concha.jpg" alt="Cama Concha" class="card-img">
                     <div class="card-conteudo">
                         <h3>Cama Concha</h3>
-                        <p>$59.99 | Cama em concha decorada, estufada com algodão. Disponível nas cores: Rosa, Azul, Verde, Preto e Laranja.</p>
+                        <p>R$ 59,99 | Cama em concha decorada, estufada com algodão. Disponível nas cores: Rosa, Azul, Verde, Preto e Laranja.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Comedouro/Bebedouro"
+                    data-preco="19.99"
+                    data-imagem="imagens/acessorios/comedouro-madeira.jpg"
+                    data-descricao="Comedouro ou Bebedouro de madeira simples."
+                    data-cores="Branco, Marrom, Rosa, Azul, Preto">
                     <img src="imagens/acessorios/comedouro-madeira.jpg" alt="Comedouro/Bebedouro" class="card-img">
                     <div class="card-conteudo">
                         <h3>Comedouro/Bebedouro</h3>
-                        <p>$19.99 | Comedouro ou Bebedouro de madeira simples. Disponível nas cores: Branco, Marrom, Rosa, Azul e Preto.</p>
+                        <p>R$ 19,99 | Comedouro ou Bebedouro de madeira simples. Disponível nas cores: Branco, Marrom, Rosa, Azul e Preto.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Comedouro/Bebedouro Metal"
+                    data-preco="29.99"
+                    data-imagem="imagens/acessorios/comedouro-metal.jpg"
+                    data-descricao="Comedouro/Bebedouro de Metal térmico."
+                    data-cores="">
                     <img src="imagens/acessorios/comedouro-metal.jpg" alt="Comedouro/Bebedouro Metal" class="card-img">
                     <div class="card-conteudo">
                         <h3>Comedouro/Bebedouro Metal</h3>
-                        <p>$29.99 | Comedouro/Bebedouro de Metal térmico.</p>
+                        <p>R$ 29,99 | Comedouro/Bebedouro de Metal térmico.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Comedouro/Bebedouro Simples"
+                    data-preco="19.99"
+                    data-imagem="imagens/acessorios/comedouro-simples.jpg"
+                    data-descricao="Comedouro/Bebedouro de plástico."
+                    data-cores="Azul pastel, Rosa pastel, Branco, Preto">
                     <img src="imagens/acessorios/comedouro-simples.jpg" alt="Comedouro/Bebedouro Simples" class="card-img">
                     <div class="card-conteudo">
                         <h3>Comedouro/Bebedouro Simples</h3>
-                        <p>$19.99 | Comedouro/Bebedouro de plástico. Disponível nas cores: Azul pastel, Rosa pastel, Branco e Preto.</p>
+                        <p>R$ 19,99 | Comedouro/Bebedouro de plástico. Disponível nas cores: Azul pastel, Rosa pastel, Branco e Preto.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Bolinha"
+                    data-preco="9.99"
+                    data-imagem="imagens/acessorios/bolinha.jpg"
+                    data-descricao="Bolinha de silicone para a diversão do seu Pet!"
+                    data-cores="Amarela, Futebol, Rosa, Azul, Vermelho">
                     <img src="imagens/acessorios/bolinha.jpg" alt="Bolinha" class="card-img">
                     <div class="card-conteudo">
                         <h3>Bolinha</h3>
-                        <p>$9.99 | Bolinha de silicone para a diversão do seu Pet! Disponível nas cores: Amarela, Futebol, Rosa, Azul e Vermelho.</p>
+                        <p>R$ 9,99 | Bolinha de silicone para a diversão do seu Pet! Disponível nas cores: Amarela, Futebol, Rosa, Azul e Vermelho.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Galinha"
+                    data-preco="9.99"
+                    data-imagem="imagens/acessorios/galinha.jpg"
+                    data-descricao="Galinha falante de silicone para a diversão do seu Pet!"
+                    data-cores="">
                     <img src="imagens/acessorios/galinha.jpg" alt="Galinha" class="card-img">
                     <div class="card-conteudo">
                         <h3>Galinha</h3>
-                        <p>$9.99 | Galinha falante de silicone para a diversão do seu Pet!</p>
+                        <p>R$ 9,99 | Galinha falante de silicone para a diversão do seu Pet!</p>
                     </div>
                 </article>
             </div>
@@ -139,51 +192,81 @@
         <!-- ABA 2: RAÇÕES -->
         <div class="aba-conteudo" id="racoes">
             <div class="cards-grid">
-                <article class="card">
+                <article class="card"
+                    data-nome="Ração Carne Premium"
+                    data-preco="59.99"
+                    data-imagem="imagens/racao/racao-carne.jpg"
+                    data-descricao="1kg - Ração Carne Premium para Cães e Gatos. Super saborosa rica em fibras e proteínas."
+                    data-cores="">
                     <img src="imagens/racao/racao-carne.jpg" alt="Ração Carne Premium" class="card-img">
                     <div class="card-conteudo">
                         <h3>Ração Carne Premium</h3>
-                        <p>1kg - $59.99 | Ração Carne Premium para Cães e Gatos. Super saborosa rica em fibras e proteínas.</p>
+                        <p>1kg - R$ 59,99 | Ração Carne Premium para Cães e Gatos. Super saborosa rica em fibras e proteínas.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Ração Frango Premium"
+                    data-preco="59.99"
+                    data-imagem="imagens/racao/racao-frango.jpg"
+                    data-descricao="1kg - Ração Frango Premium para Cães e Gatos. Super saborosa rica em proteínas."
+                    data-cores="">
                     <img src="imagens/racao/racao-frango.jpg" alt="Ração Frango Premium" class="card-img">
                     <div class="card-conteudo">
                         <h3>Ração Frango Premium</h3>
-                        <p>1kg - $59.99 | Ração Frango Premium para Cães e Gatos. Super saborosa rica em proteínas.</p>
+                        <p>1kg - R$ 59,99 | Ração Frango Premium para Cães e Gatos. Super saborosa rica em proteínas.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Ração Mix Premium"
+                    data-preco="69.99"
+                    data-imagem="imagens/racao/racao-mix.jpg"
+                    data-descricao="1kg - Ração Mix Premium para Cães e Gatos. Super saborosa mistura de Frango, Carne e Vegetais mistos."
+                    data-cores="">
                     <img src="imagens/racao/racao-mix.jpg" alt="Ração Mix Premium" class="card-img">
                     <div class="card-conteudo">
                         <h3>Ração Mix Premium</h3>
-                        <p>1kg - $69.99 | Ração Mix Premium para Cães e Gatos. Super saborosa mistura de Frango, Carne e Vegetais mistos.</p>
+                        <p>1kg - R$ 69,99 | Ração Mix Premium para Cães e Gatos. Super saborosa mistura de Frango, Carne e Vegetais mistos.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Petisco Carne"
+                    data-preco="29.99"
+                    data-imagem="imagens/racao/petisco-carne.jpg"
+                    data-descricao="1kg - Petisco de Carne para Cães e Gatos. Super saboroso rico em fibras e proteínas."
+                    data-cores="">
                     <img src="imagens/racao/petisco-carne.jpg" alt="Petisco Carne" class="card-img">
                     <div class="card-conteudo">
                         <h3>Petisco Carne</h3>
-                        <p>1kg - $29.99 | Petisco de Carne para Cães e Gatos. Super saboroso rico em fíbras e proteínas.</p>
+                        <p>1kg - R$ 29,99 | Petisco de Carne para Cães e Gatos. Super saboroso rico em fibras e proteínas.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Petisco Frango"
+                    data-preco="29.99"
+                    data-imagem="imagens/racao/petisco-frango.jpg"
+                    data-descricao="1kg - Petisco de Frango para Cães e Gatos. Super saboroso rico em proteínas."
+                    data-cores="">
                     <img src="imagens/racao/petisco-frango.jpg" alt="Petisco Frango" class="card-img">
                     <div class="card-conteudo">
                         <h3>Petisco Frango</h3>
-                        <p>1kg - $29.99 | Petisco de Frango para Cães e Gatos. Super saboroso rico em proteínas.</p>
+                        <p>1kg - R$ 29,99 | Petisco de Frango para Cães e Gatos. Super saboroso rico em proteínas.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Petisco Colorido"
+                    data-preco="39.99"
+                    data-imagem="imagens/racao/petisco-colorido.jpg"
+                    data-descricao="1kg - Petisco Colorido, para Cães e Gatos. Mix de Vegetais super saboroso."
+                    data-cores="">
                     <img src="imagens/racao/petisco-colorido.jpg" alt="Petisco Colorido" class="card-img">
                     <div class="card-conteudo">
                         <h3>Petisco Colorido</h3>
-                        <p>1kg - $39.99 | Petisco Colorido, para Cães e Gatos. Mix de Vegetais super saboroso.</p>
+                        <p>1kg - R$ 39,99 | Petisco Colorido, para Cães e Gatos. Mix de Vegetais super saboroso.</p>
                     </div>
                 </article>
             </div>
@@ -192,65 +275,165 @@
         <!-- ABA 3: HIGIENE E LIMPEZA -->
         <div class="aba-conteudo" id="higiene">
             <div class="cards-grid">
-                <article class="card">
+                <article class="card"
+                    data-nome="Kit banho de Gato"
+                    data-preco="159.99"
+                    data-imagem="imagens/higiene/kitbanho-gato.jpg"
+                    data-descricao="Shampoo, 400ml + Máscara condicionante, 400ml - Para Gatos."
+                    data-cores="">
                     <img src="imagens/higiene/kitbanho-gato.jpg" alt="Kit banho de Gato" class="card-img">
                     <div class="card-conteudo">
                         <h3>Kit banho de Gato</h3>
-                        <p>$159.99 | Shampoo, 400ml + Máscara condicionante, 400ml - Para Gatos.</p>
+                        <p>R$ 159,99 | Shampoo, 400ml + Máscara condicionante, 400ml - Para Gatos.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Kit banho Simples"
+                    data-preco="99.99"
+                    data-imagem="imagens/higiene/kitbanho.jpg"
+                    data-descricao="Shampoo dois em um para Cães e Gatos, 400ml + Toalha algodão + Escova silicone."
+                    data-cores="Azul, Rosa, Verde">
                     <img src="imagens/higiene/kitbanho.jpg" alt="Kit banho Simples" class="card-img">
                     <div class="card-conteudo">
                         <h3>Kit banho Simples</h3>
-                        <p>$99.99 | Shampoo dois em um para Cães e Gatos, 400ml + Toalha algodão + Escova silicone. Disponíveis nas cores: Azul, Rosa e Verde.</p>
+                        <p>R$ 99,99 | Shampoo dois em um para Cães e Gatos, 400ml + Toalha algodão + Escova silicone. Disponíveis nas cores: Azul, Rosa e Verde.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Sabonete Capim Limão"
+                    data-preco="9.99"
+                    data-imagem="imagens/higiene/sabonete-barra.jpg"
+                    data-descricao="Sabonete Capim Limão - Efeito calmante e refrescante para todos os pets."
+                    data-cores="">
                     <img src="imagens/higiene/sabonete-barra.jpg" alt="Sabonete Capim Limão" class="card-img">
                     <div class="card-conteudo">
                         <h3>Sabonete Capim Limão</h3>
-                        <p>$9.99 | Sabonete Capim Limão - Efeito calmante e refrescante para todos os pets.</p>
+                        <p>R$ 9,99 | Sabonete Capim Limão - Efeito calmante e refrescante para todos os pets.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Shampoo dois em um"
+                    data-preco="9.99"
+                    data-imagem="imagens/higiene/shampoo.jpg"
+                    data-descricao="Shampoo dois em um para Cães, 400ml."
+                    data-cores="">
                     <img src="imagens/higiene/shampoo.jpg" alt="Shampoo dois em um" class="card-img">
                     <div class="card-conteudo">
                         <h3>Shampoo dois em um</h3>
-                        <p>$9.99 | Shampoo dois em um para Cães, 400ml.</p>
+                        <p>R$ 9,99 | Shampoo dois em um para Cães, 400ml.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Shampoo Neutro"
+                    data-preco="19.99"
+                    data-imagem="imagens/higiene/shampoo-neutro.jpg"
+                    data-descricao="Shampoo Neutro para Cães e Gatos, 700ml."
+                    data-cores="">
                     <img src="imagens/higiene/shampoo-neutro.jpg" alt="Shampoo Neutro" class="card-img">
                     <div class="card-conteudo">
                         <h3>Shampoo Neutro</h3>
-                        <p>$19.99 | Shampoo Neutro para Cães e Gatos, 700ml.</p>
+                        <p>R$ 19,99 | Shampoo Neutro para Cães e Gatos, 700ml.</p>
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card"
+                    data-nome="Tira Odor"
+                    data-preco="9.99"
+                    data-imagem="imagens/higiene/tira-odor.jpg"
+                    data-descricao="Tira Odor de xixi, para todos os pets."
+                    data-cores="">
                     <img src="imagens/higiene/tira-odor.jpg" alt="Tira Odor" class="card-img">
                     <div class="card-conteudo">
                         <h3>Tira Odor</h3>
-                        <p>$9.99 | Tira Odor de xixi, para todos os pets.</p>
+                        <p>R$ 9,99 | Tira Odor de xixi, para todos os pets.</p>
                     </div>
                 </article>
             </div>
         </div>
     </section>
+
+    <!-- Resumo do Carrinho -->
+    <section id="carrinho-box" class="carrinho-box" aria-live="polite">
+        <div class="carrinho-topo">
+            <h2>Seu Carrinho (<span id="carrinho-qtd-itens">0</span>)</h2>
+            <button type="button" id="btn-limpar-carrinho" class="btn-limpar">Limpar</button>
+        </div>
+
+        <ul id="carrinho-lista" class="carrinho-lista">
+            <li class="carrinho-vazio">Nenhum item adicionado ainda. Clique em um produto para escolher.</li>
+        </ul>
+
+        <div class="carrinho-dados-cliente">
+            <div class="carrinho-campo">
+                <label for="input-nome-cliente">Seu nome: <span class="obrigatorio">*</span></label>
+                <input type="text" id="input-nome-cliente" maxlength="10" placeholder="Ex.: Ana (4 a 10 letras)">
+                <small id="erro-nome-cliente" class="msg-erro" aria-live="polite"></small>
+            </div>
+
+            <div class="carrinho-campo">
+                <label for="input-observacao-pedido">Observação:</label>
+                <input type="text" id="input-observacao-pedido" placeholder="Ex.: entregar no portão...">
+            </div>
+        </div>
+
+        <div class="carrinho-rodape">
+            <p class="carrinho-total">
+                Total geral: <strong id="carrinho-total-geral">R$ 0,00</strong>
+            </p>
+            <button type="button" id="btn-whatsapp-carrinho" class="btn-whatsapp desabilitado">
+                <i class="fa-brands fa-whatsapp"></i> Enviar pedido completo no WhatsApp
+            </button>
+        </div>
+    </section>
 </main>
 
-<!--Footer com informações de contato e meu Github-->
+<!-- Modal de Detalhes do Produto -->
+<div id="modal-produto" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <button type="button" id="fechar-modal" class="modal-fechar" aria-label="Fechar janela">&times;</button>
+
+        <div class="modal-grid">
+            <img id="modal-img" src="" alt="" class="modal-img">
+
+            <div class="modal-info">
+                <h2 id="modal-titulo"></h2>
+                <p id="modal-preco-unitario" class="modal-preco"></p>
+                <p id="modal-descricao" class="modal-descricao"></p>
+
+                <div id="grupo-cor" class="modal-campo">
+                    <label for="select-cor">Cor:</label>
+                    <select id="select-cor"></select>
+                </div>
+
+                <!-- Campo de Quantidade -->
+                <div class="modal-campo">
+                    <label for="input-qtd">Quantidade (máx. 20):</label>
+                    <input type="number" id="input-qtd" min="1" max="20" value="1">
+                </div>
+
+                <p class="modal-total">
+                    Subtotal do item: <strong id="modal-total">R$ 0,00</strong>
+                </p>
+
+                <button type="button" id="btn-adicionar-carrinho" class="btn-adicionar">
+                    <i class="fa-solid fa-cart-plus"></i> Adicionar ao carrinho
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer com informações de contato e GitHub -->
     <footer>
         <p>
             Horário de funcionamento: todos os dias das 9h às 18h. Entre em contato conosco:
         </p>
 
-        <a href="https://wa.me/#" target="_blank" aria-label="WhatsApp">
+        <a href="https://wa.me/5551999999999" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
             <i class="fa-brands fa-whatsapp" title="WhatsApp"></i>
         </a>
 
@@ -258,11 +441,11 @@
             <i class="fa-solid fa-square-envelope" title="E-mail"></i>
         </a>
 
-        <a href="https://github.com/evelineyara" target="_blank" aria-label="GitHub">
+        <a href="https://github.com/evelineyara" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <i class="fa-brands fa-github" title="GitHub"></i>
         </a>
 
-        <a href="https://linkedin.com/in/evelin-nayara" target="_blank" class="linkedin" aria-label="LinkedIn">
+        <a href="https://linkedin.com/in/evelin-nayara" target="_blank" rel="noopener noreferrer" class="linkedin" aria-label="LinkedIn">
             <i class="fa-brands fa-square-linkedin" title="LinkedIn"></i>
         </a>
 
@@ -270,34 +453,6 @@
             &copy; 2026 Projeto Petis. Site fictício desenvolvido e reservado a Evelin Nayara.
         </p>
     </footer>
-
-    <script>
-        const botoesCategoria = document.querySelectorAll('.tab-btn');
-        const abasConteudo = document.querySelectorAll('.aba-conteudo');
-        const mainProdutos = document.getElementById('pagina-produtos');
-
-        botoesCategoria.forEach(botao => {
-            botao.addEventListener('click', () => {
-                // 1. Remove 'active' de todos os botões e adiciona no clicado
-                botoesCategoria.forEach(btn => btn.classList.remove('active'));
-                botao.classList.add('active');
-
-                // 2. Troca a imagem de fundo do <main> usando a variável CSS
-                const novaImagem = botao.getAttribute('data-bg');
-                if (novaImagem && mainProdutos) {
-                    mainProdutos.style.setProperty('--bg-atual', `url("${novaImagem}")`);
-                }
-
-                // 3. Esconde todas as abas e mostra apenas a correspondente
-                const alvo = botao.getAttribute('data-categoria');
-                abasConteudo.forEach(aba => {
-                    aba.classList.remove('active');
-                    if (aba.id === alvo) {
-                        aba.classList.add('active');
-                    }
-                });
-            });
-        });
-    </script>
+    <script src="JS/produtos.js" defer></script>
 </body>
 </html>
